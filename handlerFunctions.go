@@ -5,10 +5,22 @@ import (
 	"log"
 	"time"
 
+	"github.com/gorilla/websocket"
 	_ "modernc.org/sqlite"
 )
 
-// FUNC SEND COULD BE FOUND IN structures.go
+func (c *Client) send(p Packet) {
+	data, err := json.Marshal(p)
+	if err != nil {
+		log.Println("marshal:", err)
+		return
+	}
+	c.WriteMu.Lock()
+	defer c.WriteMu.Unlock()
+	if err := c.Conn.WriteMessage(websocket.TextMessage, data); err != nil {
+		log.Println("write:", err)
+	}
+}
 
 func regWS(c *Client, req *Packet) {
 	log.Println("REG REQUEST:", req.Name)
@@ -60,12 +72,7 @@ func sendMsgWS(c *Client, req *Packet) {
 		return
 	}
 
-	if c.Name == req.To {
-		c.send(Packet{Type: "msgStatus", Answer: "cannot send to yourself"})
-		return
-	}
-
-	if len(req.Text) == 0 || len(req.Text) > 1000 { // not 0 symbols and not more than 1000
+	if len(req.Text) == 0 || len(req.Text) > 2000 { // not 0 symbols and not more than 2000
 		c.send(Packet{Type: "msgStatus", Answer: "invalidMsgLength"})
 		return
 	}
@@ -81,62 +88,41 @@ func sendMsgWS(c *Client, req *Packet) {
 		return
 	}
 
-	if !req.IsGroup {
+	chatID, id, group, isGroup, ok := sendMsg(req, c.Name)
+
+	if !ok {
+		c.send(Packet{Type: "msgStatus", Answer: "failed"})
+		return
+	}
+
+	if !isGroup {
+
+		if len(group) <= 0 {
+			c.send(Packet{Type: "msgStatus", Answer: "failed"})
+			return
+		}
 
 		mu.Lock() // finding a recipient
-		recipient, _ := clients[req.To]
+		recipient, _ := clients[group[0]]
 		mu.Unlock()
 
-		chatID, id, ok := sendMsg(req, c.Name) //send to db, could be found in dbFunctions
-
-		if !ok {
-			c.send(Packet{Type: "msgStatus", Answer: "failed"})
-			return
-		}
-
 		if recipient != nil {
-			recipient.send(Packet{Type: "incomedMsg", From: c.Name, To: req.To, MsgId: int(id), Text: req.Text})
+			recipient.send(Packet{
+				Type:   "incomedMsg",
+				From:   c.Name,
+				To:     group[0],
+				MsgId:  int(id),
+				ChatID: int(chatID),
+				Text:   req.Text})
 		} else {
-			go sendPushNotification(req.To, "NeoTalk: "+c.Name, req.Text)
+			go sendPushNotification(group[0], "NeoTalk: "+c.Name, req.Text)
 		}
-
-		c.send(Packet{Type: "msgStatus", Answer: "ok", MsgId: int(id), ChatID: int(chatID)})
 	} else {
-		chatID, id, ok := sendMsg(req, c.Name)
-
-		if !ok {
-			c.send(Packet{Type: "msgStatus", Answer: "failed"})
-			return
-		}
-
-		//searching for all group members
-		rows, err := db.Query(`--sql
-        SELECT u.name FROM users u
-        JOIN chat_members cm ON cm.user_id = u.id
-        WHERE cm.chat_id = ? AND u.name != ?
-		`, chatID, c.Name)
-
-		if err != nil {
-			log.Println("broadcast query error:", err)
-			return
-		}
-
-		defer rows.Close()
-
-		var names []string
-		for rows.Next() {
-			var name string
-			if err := rows.Scan(&name); err != nil {
-				log.Println("scan error:", err)
-				continue
-			}
-			names = append(names, name)
-		}
+		members := make([]*Client, 0, len(group))
+		offlineNames := make([]string, 0, len(group))
 
 		mu.Lock()
-		members := make([]*Client, 0, len(names))
-		offlineNames := make([]string, 0, len(names))
-		for _, name := range names {
+		for _, name := range group {
 			if cl, ok := clients[name]; ok {
 				members = append(members, cl)
 			} else {
@@ -157,8 +143,8 @@ func sendMsgWS(c *Client, req *Packet) {
 		for _, name := range offlineNames {
 			go sendPushNotification(name, "NeoTalk: "+c.Name, req.Text)
 		}
-		c.send(Packet{Type: "msgStatus", Answer: "ok", MsgId: int(id), ChatID: int(chatID)})
 	}
+	c.send(Packet{Type: "msgStatus", Answer: "ok", MsgId: int(id), ChatID: int(chatID)})
 }
 
 func createChatWS(c *Client, req *Packet) {
@@ -479,6 +465,11 @@ func delCustomNameWS(c *Client, req *Packet) {
 func editMsgWS(c *Client, req *Packet) {
 	if c.Name == "" {
 		c.send(Packet{Type: "editMsgStatus", Answer: "not logged in"})
+		return
+	}
+
+	if len(req.Text) == 0 || len(req.Text) > 2000 { // not 0 symbols and not more than 2000
+		c.send(Packet{Type: "msgStatus", Answer: "invalidMsgLength"})
 		return
 	}
 

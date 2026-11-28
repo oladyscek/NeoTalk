@@ -272,116 +272,83 @@ func createChat(req *Packet, creator string) (bool, int) {
 	}
 }
 
-func sendMsg(req *Packet, sender string) (int64, int64, bool) {
+func sendMsg(req *Packet, sender string) (int64, int64, []string, bool, bool) {
 	var msgID int64
-	if !req.IsGroup {
 
-		if strings.EqualFold(req.To, "SYSTEM") {
-			return -1, -1, false
-		}
+	var senderId int
 
-		var isExist int
+	err := db.QueryRow(`--sql
+		SELECT id from users where name = ? COLLATE NOCASE`, sender).Scan(&senderId) // searching id of sender
 
-		err := db.QueryRow(`--sql
-			SELECT EXISTS(SELECT 1 from users where name = ? COLLATE NOCASE)`, req.To).Scan(&isExist) //checking existance of second user
-
-		if err != nil {
-			log.Println(err)
-			return -1, -1, false
-		}
-
-		if isExist == 0 {
-			return -1, -1, false
-		}
-
-		var userId int
-
-		err = db.QueryRow(`--sql
-				SELECT id from users where name = ? COLLATE NOCASE`, req.To).Scan(&userId) // searching id of second user
-
-		if err != nil {
-			log.Println(err)
-			return -1, -1, false
-		}
-
-		var senderId int
-
-		err = db.QueryRow(`--sql
-				SELECT id from users where name = ? COLLATE NOCASE`, sender).Scan(&senderId) // searching id of sender
-
-		if err != nil {
-			log.Println(err)
-			return -1, -1, false
-		}
-
-		var existingChatID int
-
-		err = db.QueryRow(`--sql
-				SELECT c.id FROM chats c
-				JOIN chat_members cm1 ON cm1.chat_id = c.id AND cm1.user_id = ?
-				JOIN chat_members cm2 ON cm2.chat_id = c.id AND cm2.user_id = ?
-				WHERE c.is_group = 0
-				LIMIT 1`, senderId, userId).Scan(&existingChatID) // checking existance of chat between 2 users
-
-		if err == nil {
-			res, err := db.Exec(`--sql
-			insert into messages (chat_id, sender_id, msg) values (?,?,?)`, existingChatID, senderId, req.Text)
-
-			if err != nil {
-				log.Println(err)
-				return -1, -1, false
-			}
-			msgID, err = res.LastInsertId()
-			if err != nil {
-				log.Println("cannot get last insert id:", err)
-				return -1, -1, false
-			}
-		} else {
-			log.Println(err)
-			return -1, -1, false
-		}
-		return int64(existingChatID), msgID, true
-
-	} else { // if group
-		var senderId int
-
-		err := db.QueryRow(`--sql
-		select id from users where name = ? COLLATE NOCASE`, sender).Scan(&senderId)
-
-		if err != nil {
-			log.Println(err)
-			return -1, -1, false
-		}
-
-		var isExist int
-
-		err = db.QueryRow(`--sql
-			SELECT EXISTS(SELECT 1 from chat_members WHERE chat_id = ? AND user_id = ?)`, req.ChatID, senderId).Scan(&isExist)
-
-		if err != nil {
-			log.Println(err)
-			return -1, -1, false
-		}
-
-		if isExist == 0 {
-			return -1, -1, false
-		}
-
-		res, err := db.Exec(`--sql
-			insert into messages (chat_id, sender_id, msg) values (?,?,?)`, req.ChatID, senderId, req.Text)
-
-		if err != nil {
-			log.Println(err)
-			return -1, -1, false
-		}
-
-		msgID, err = res.LastInsertId()
-		if err != nil {
-			log.Println("cannot get last insert id:", err)
-			return -1, -1, false
-		}
-		return int64(req.ChatID), msgID, true
+	if err != nil {
+		log.Println(err)
+		return -1, -1, nil, false, false
 	}
+
+	var ok int
+
+	err = db.QueryRow(`--sql
+		SELECT EXISTS(SELECT 1 from chat_members WHERE user_id = ? AND chat_id = ?)`, senderId, req.ChatID).Scan(&ok)
+
+	if err != nil {
+		log.Println(err)
+		return -1, -1, nil, false, false
+	}
+
+	if ok == 0 {
+		return -1, -1, nil, false, false
+	}
+	var isGroupInt int
+
+	err = db.QueryRow(`--sql
+	select is_group from chats where id = ?`, req.ChatID).Scan(&isGroupInt)
+
+	if err != nil {
+		log.Println(err)
+		return -1, -1, nil, false, false
+	}
+
+	isGroup := isGroupInt == 1
+
+	res, err := db.Exec(`--sql
+		insert into messages (chat_id, sender_id, msg) values (?,?,?)`, req.ChatID, senderId, req.Text)
+
+	if err != nil {
+		log.Println(err)
+		return -1, -1, nil, false, false
+	}
+
+	msgID, err = res.LastInsertId()
+
+	if err != nil {
+		log.Println("cannot get last insert id:", err)
+		return -1, -1, nil, false, false
+	}
+
+	rows, err := db.Query(`--sql
+        SELECT u.name FROM users u
+        JOIN chat_members cm ON cm.user_id = u.id
+        WHERE cm.chat_id = ? AND u.name != ?
+		`, req.ChatID, sender)
+
+	if err != nil {
+		log.Println("broadcast query error:", err)
+		return -1, -1, nil, false, false
+	}
+
+	defer rows.Close()
+
+	var names []string
+	for rows.Next() {
+		var name string
+		if err := rows.Scan(&name); err != nil {
+			log.Println("scan error:", err)
+			continue
+		}
+		names = append(names, name)
+	}
+
+	return int64(req.ChatID), msgID, names, isGroup, true
 }
 
 func getChats(sender string) ([]ChatFormat, bool) {

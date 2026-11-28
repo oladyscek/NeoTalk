@@ -2,7 +2,6 @@ package main
 
 import (
 	"encoding/json"
-	"log"
 	"sync"
 	"time"
 
@@ -30,8 +29,8 @@ type ChatFormat struct {
 	// --- Chat Identity & Display ---
 	ID       int    `json:"id"`
 	IsGroup  bool   `json:"isGroup"`
-	ChatName string `json:"chatName"` // Display name (with custom nickname applied)
-	PeerName string `json:"peerName"` // Original username (used for routing in DMs)
+	ChatName string `json:"chatName"`
+	PeerName string `json:"peerName"`
 
 	// --- Last Message Preview ---
 	LastMsg       string `json:"lastMsg"`
@@ -81,17 +80,4 @@ type Client struct {
 
 	MsgCount    int
 	LastMsgTime time.Time
-}
-
-func (c *Client) send(p Packet) {
-	data, err := json.Marshal(p)
-	if err != nil {
-		log.Println("marshal:", err)
-		return
-	}
-	c.WriteMu.Lock()
-	defer c.WriteMu.Unlock()
-	if err := c.Conn.WriteMessage(websocket.TextMessage, data); err != nil {
-		log.Println("write:", err)
-	}
 }

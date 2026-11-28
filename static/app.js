@@ -66,6 +66,7 @@ let groupMembers = [];
 let customNamesMap = {}; 
 let contactsSet = new Set();
 let currentProfilePeerName = null;
+let pendingChatRedirectId = null; // For redirecting to new chat from contacts
 
 let selectedMsgIds = new Set();
 let touchTimer = null;
@@ -179,11 +180,28 @@ function renderView(state) {
         }
       }
       break;
-    case 'settings': settingsScreen.style.display = 'flex'; break;
-    case 'new-choice': newChoiceScreen.style.display = 'flex'; break;
-    case 'new-chat': newChatScreen.style.display = 'flex'; newChatInput.focus(); break;
-    case 'new-group': newGroupScreen.style.display = 'flex'; newGroupName.focus(); break;
-    case 'coming-soon': soonScreen.style.display = 'flex'; break;
+    case 'settings':
+      chatsScreen.style.display = 'block';
+      settingsScreen.style.display = 'flex';
+      break;
+    case 'new-choice':
+      chatsScreen.style.display = 'block';
+      newChoiceScreen.style.display = 'flex';
+      break;
+    case 'new-chat':
+      chatsScreen.style.display = 'block';
+      newChatScreen.style.display = 'flex';
+      newChatInput.focus();
+      break;
+    case 'new-group':
+      chatsScreen.style.display = 'block';
+      newGroupScreen.style.display = 'flex';
+      newGroupName.focus();
+      break;
+    case 'coming-soon':
+      chatsScreen.style.display = 'block';
+      soonScreen.style.display = 'flex';
+      break;
   }
 }
 
@@ -223,7 +241,7 @@ function connectWebSocket() {
       const text = el.dataset.originalText;
       const timeStr = el.dataset.time;
       const chat = chatsById[cid];
-      if (chat) outbox.push({ chatId: cid, isGroup: chat.isGroup, to: chat.peerName || chat.chatName, text: text, timeStr: timeStr });
+      if (chat) outbox.push({ chatId: cid, text: text, timeStr: timeStr });
       el.remove();
     });
 
@@ -279,13 +297,27 @@ function connectWebSocket() {
       case 'getCustomNamesStatus':
         if (p.answer === 'ok') {
           customNamesMap = p.data || {};
-          if (currentChatId) renderHistory([]);
+          if (currentChatId) {
+            oldestMessageId = null;
+            hasMoreHistory = true;
+            isLoadingHistory = false;
+            lastAppendedDate = null;
+            messagesList.innerHTML = '';
+            send({ type: 'getHistory', chatId: currentChatId, beforeId: 0 });
+          }
           send({type: 'getChats'});
           if (contactsModal.style.display === 'flex') send({ type: 'getContacts' });
         }
         break;
       case 'getChatStatus':
-        if (p.answer === 'ok') renderChatList(p.data || []);
+        if (p.answer === 'ok') {
+          renderChatList(p.data || []);
+          if (pendingChatRedirectId && pendingChatRedirectId > 0) {
+            const targetId = pendingChatRedirectId;
+            pendingChatRedirectId = null;
+            navigate('chat', { chatId: targetId });
+          }
+        }
         break;
       case 'getHistoryStatus':
         if (p.answer === 'ok') {
@@ -325,24 +357,33 @@ function connectWebSocket() {
         handleIncomingMsg(p);
         break;
       case 'newChatStatus':
-        if (p.answer === 'ok') { transitionToChats(); send({ type: 'getChats' }); }
+        if (p.answer === 'ok') {
+          if (pendingChatRedirectId === -1) {
+            pendingChatRedirectId = p.chatId;
+          }
+          transitionToChats(); 
+          send({ type: 'getChats' }); 
+        }
         else showError(t('err_create') + p.answer);
         break;
       case 'newChat':
         send({ type: 'getChats' });
         break;
       case 'msgStatus':
-        if (p.answer === 'ok' && p.msgId) {
-          const myMsgs = messagesList.querySelectorAll('.msg-row.own.pending:not([data-msg-id])');
-          if (myMsgs.length > 0) {
-            const lastMsg = myMsgs[myMsgs.length - 1];
-            lastMsg.dataset.msgId = p.msgId;
-            lastMsg.classList.remove('pending');
-            updateChatPreview(p.chatId, lastMsg.dataset.originalText, myName, false, new Date().toISOString(), null);
+        if (p.answer === 'ok') {
+          if (p.msgId) {
+            const myMsgs = messagesList.querySelectorAll('.msg-row.own.pending:not([data-msg-id])');
+            if (myMsgs.length > 0) {
+              const firstMsg = myMsgs[0]; // FIFO: server responds in order
+              firstMsg.dataset.msgId = p.msgId;
+              firstMsg.classList.remove('pending');
+              updateChatPreview(p.chatId, firstMsg.dataset.originalText, myName, false, new Date().toISOString(), null);
+            }
           }
         } else if (p.answer === 'failed') revertLastMessage(t('msg_server_err'));
         else if (p.answer === 'invalidMsgLength') revertLastMessage(t('msg_too_long'));
         else if (p.answer === 'slow_down') revertLastMessage(t('msg_slow_down'));
+        else if (p.answer === 'not logged in') revertLastMessage(t('error'));
         break;
       case 'forwardMsgStatus':
         if (p.answer === 'ok') {
@@ -358,6 +399,7 @@ function connectWebSocket() {
       case 'delMsg': {
         const el = messagesList.querySelector(`li.msg-row[data-msg-id="${p.msgId}"]`);
         if (el) el.remove();
+        send({ type: 'getChats' });
         break;
       }
       case 'delMsgStatus':
@@ -457,8 +499,7 @@ function send(obj) {
 }
 
 function executeSend(msg) {
-  if (msg.isGroup) send({ type: 'sendMsg', chatId: msg.chatId, text: msg.text, isGroup: true });
-  else send({ type: 'sendMsg', to: msg.to, text: msg.text, isGroup: false });
+  send({ type: 'sendMsg', chatId: msg.chatId, text: msg.text });
 }
 
 function flushOutbox() {
@@ -666,6 +707,7 @@ addProfileContactBtn.onclick = () => {
 
 messageProfileBtn.onclick = () => {
   if (currentProfilePeerName) {
+    pendingChatRedirectId = -1;
     send({ type: 'createChat', to: currentProfilePeerName, isGroup: false });
     profileModal.style.display = 'none';
   }
@@ -828,7 +870,7 @@ saveEditBtn.onclick = () => {
   if (!newText) return;
   if (!pendingEditMsgId || pendingEditChatId === null) { clearPendingEdit(); editModal.style.display = 'none'; return; }
   if (newText === pendingEditOldText) { editModal.style.display = 'none'; clearPendingEdit(); return; }
-  if (newText.length > 1000) { showError(t('msg_too_long')); return; }
+  if (newText.length > 2000) { showError(t('msg_too_long')); return; }
   pendingEditNewText = newText;
   send({ type: 'editMsg', chatId: pendingEditChatId, msgId: pendingEditMsgId, text: newText });
 };
@@ -1085,7 +1127,11 @@ function renderChatList(chats) {
 
   if (!chats.length) {
     chatTitle.textContent = '';
+    headerAvatar.textContent = '';
     messagesList.innerHTML = '';
+    currentChatId = null;
+    document.body.classList.remove('show-mobile-chat');
+    document.querySelector('.chat').classList.add('empty-chat');
     return;
   }
 
@@ -1341,7 +1387,7 @@ sendForm.onsubmit = (e) => {
   closeMsgPopover();
 
   const timeStr = new Date().toISOString();
-  const msgObj = { chatId: currentChatId, isGroup: chat.isGroup, to: chat.peerName || chat.chatName, text: text, timeStr: timeStr };
+  const msgObj = { chatId: currentChatId, text: text, timeStr: timeStr };
 
   if (ws && ws.readyState === WebSocket.OPEN) {
     executeSend(msgObj);
@@ -1362,10 +1408,10 @@ function revertLastMessage(errorMsg) {
   showError(errorMsg);
   const myMsgs = messagesList.querySelectorAll('.msg-row.own.pending:not([data-msg-id])');
   if (myMsgs.length > 0) {
-    const lastMsg = myMsgs[myMsgs.length - 1];
-    const originalText = lastMsg.dataset.originalText;
+    const firstMsg = myMsgs[0];
+    const originalText = firstMsg.dataset.originalText;
     if (sendInput.value.trim() === '') { sendInput.value = originalText; sendInput.focus(); }
-    lastMsg.remove();
+    firstMsg.remove();
   }
 }
 
@@ -1373,10 +1419,7 @@ function handleIncomingMsg(p) {
   const msgId = p.msgId || p.id;
   const timeStr = p.time || new Date().toISOString();
   let targetChatId = p.chatId;
-  if (!targetChatId) {
-    const foundChat = Object.values(chatsById).find(c => !c.isGroup && c.peerName === p.from);
-    if (foundChat) targetChatId = foundChat.id;
-  }
+  
   if (!targetChatId) return;
 
   if (targetChatId === currentChatId) {

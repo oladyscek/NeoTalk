@@ -22,6 +22,7 @@
 
   <div id="connection-status" data-i18n="conn_lost">CONNECTION LOST. WAITING FOR NETWORK...</div>
 
+  <!-- Auth Screens -->
   <div class="screen" id="login-screen">
     <h1>NeoTalk</h1>
     <input id="login-name" placeholder="Name" data-i18n-placeholder="name" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other">
@@ -39,46 +40,63 @@
     <button id="to-login" data-i18n="back_to_login">Back to Log In</button>
   </div>
 
+  <!-- App Menus as Modals on PC -->
   <div class="screen" id="new-choice-screen">
-    <h1 data-i18n="create">Create...</h1>
-    <button id="choice-dm-btn" data-i18n="new_chat">New Chat</button>
-    <button id="choice-group-btn" data-i18n="new_group">New Group</button>
-    <button id="choice-back-btn" data-i18n="back">Back</button>
+    <div class="modal-content">
+      <button class="modal-close" onclick="history.back()">×</button>
+      <h2 data-i18n="create">Create...</h2>
+      <button id="choice-dm-btn" data-i18n="new_chat">New Chat</button>
+      <button id="choice-group-btn" data-i18n="new_group">New Group</button>
+      <button id="choice-back-btn" data-i18n="back">Back</button>
+    </div>
   </div>
 
   <div class="screen" id="new-chat-screen">
-    <h1 data-i18n="new_chat">New Chat</h1>
-    <input id="new-chat-input" placeholder="Username" data-i18n-placeholder="username" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other">
-    <button id="create-chat-btn" data-i18n="create">Create</button>
-    <button id="cancel-chat-btn" data-i18n="back">Back</button>
+    <div class="modal-content">
+      <button class="modal-close" onclick="history.back()">×</button>
+      <h2 data-i18n="new_chat">New Chat</h2>
+      <input id="new-chat-input" placeholder="Username" data-i18n-placeholder="username" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other">
+      <button id="create-chat-btn" data-i18n="create">Create</button>
+      <button id="cancel-chat-btn" data-i18n="back">Back</button>
+    </div>
   </div>
 
   <div class="screen" id="new-group-screen">
-    <h1 data-i18n="new_group">New Group</h1>
-    <input id="new-group-name" placeholder="Group Name" data-i18n-placeholder="group_name" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other">
-    <div id="group-chips-container"></div>
-    <input id="new-group-member-input" placeholder="Add Member (Enter)" data-i18n-placeholder="add_member" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other">
-    <button id="create-group-btn" data-i18n="create">Create</button>
-    <button id="cancel-group-btn" data-i18n="back">Back</button>
+    <div class="modal-content">
+      <button class="modal-close" onclick="history.back()">×</button>
+      <h2 data-i18n="new_group">New Group</h2>
+      <input id="new-group-name" placeholder="Group Name" data-i18n-placeholder="group_name" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other">
+      <div id="group-chips-container"></div>
+      <input id="new-group-member-input" placeholder="Add Member (Enter)" data-i18n-placeholder="add_member" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other">
+      <button id="create-group-btn" data-i18n="create">Create</button>
+      <button id="cancel-group-btn" data-i18n="back">Back</button>
+    </div>
   </div>
 
   <div class="screen" id="settings-screen">
-    <h1 data-i18n="settings">Settings</h1>
-    <div class="settings-buttons-container">
-      <button id="settingsProfileBtn" data-i18n="profile">Profile</button>
-      <button id="settingsContactsBtn" data-i18n="contacts">Contacts</button>
-      <button id="settingsLogoutBtn" data-i18n="log_out">Log Out</button>
-      <button id="settingsLangBtn" data-i18n="change_lang">Change Language</button>
-      <button id="settingsNotifBtn" data-i18n="enable_notifs">Enable Notifications</button>
-      <button id="backSettingsButton" data-i18n="back">Back</button>
+    <div class="modal-content">
+      <button class="modal-close" onclick="history.back()">×</button>
+      <h2 data-i18n="settings">Settings</h2>
+      <div class="settings-buttons-container">
+        <button id="settingsProfileBtn" data-i18n="profile">Profile</button>
+        <button id="settingsContactsBtn" data-i18n="contacts">Contacts</button>
+        <button id="settingsLogoutBtn" data-i18n="log_out">Log Out</button>
+        <button id="settingsLangBtn" data-i18n="change_lang">Change Language</button>
+        <button id="settingsNotifBtn" data-i18n="enable_notifs">Enable Notifications</button>
+        <button id="backSettingsButton" data-i18n="back">Back</button>
+      </div>
     </div>
   </div>
 
   <div class="screen" id="coming-soon">
-    <h1 data-i18n="coming_soon">Coming soon..</h1>
-    <button id="soonBackBtn" data-i18n="back">Back</button>
+    <div class="modal-content">
+      <button class="modal-close" onclick="history.back()">×</button>
+      <h2 data-i18n="coming_soon">Coming soon..</h2>
+      <button id="soonBackBtn" data-i18n="back">Back</button>
+    </div>
   </div>
 
+  <!-- Main Chat -->
   <div id="chats">
     <div class="app">
       <aside class="sidebar">
@@ -103,24 +121,23 @@
         </header>
         <ul class="messages"></ul>
         <form class="send">
-          <input type="search" name="message" placeholder="Message..." data-i18n-placeholder="message" maxlength="1000" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other">
+          <input type="search" name="message" placeholder="Message..." data-i18n-placeholder="message" maxlength="2000" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other">
           <button>→</button>
         </form>
       </main>
     </div>
   </div>
 
+  <!-- Popovers & Modals -->
   <div id="msg-popover" class="msg-popover"></div>
   <div id="dots-menu" class="msg-popover"></div>
   
-  <!-- Dropdown for Group Menu -->
   <div id="group-menu-dropdown" class="msg-popover" style="z-index: 1050;">
     <button id="group-opt-add" data-i18n="add_member">Add Member</button>
     <button id="group-opt-rename" data-i18n="rename_group">Rename Group</button>
     <button id="group-opt-avatar" data-i18n="change_avatar">Change Avatar</button>
   </div>
 
-  <!-- Contacts Modal -->
   <div id="contacts-modal">
     <div class="modal-content">
       <button class="modal-close" id="close-contacts-modal-btn">×</button>
@@ -133,7 +150,6 @@
     </div>
   </div>
 
-  <!-- Forward Modal -->
   <div id="forward-modal">
     <div class="modal-content">
       <button class="modal-close" id="close-forward-modal-btn">×</button>
@@ -150,17 +166,15 @@
     </div>
   </div>
 
-    <div id="profile-modal">
+  <div id="profile-modal">
     <div class="modal-content">
       <button class="modal-close" id="close-profile-modal-btn">×</button>
       <div class="chat-avatar profile-avatar" id="profile-avatar"></div>
       <h2 id="profile-name"></h2>
-      
-      <button class="action-btn" id="message-profile-btn" style="color: #00FFFF; display: none;">Send Message</button>
-      <button class="action-btn" id="add-profile-contact-btn">Add to Contacts</button>
-      
-      <button class="action-btn" id="rename-profile-btn">Rename Contact</button>
-      <button class="action-btn" id="reset-profile-btn">Reset Name</button>
+      <button class="action-btn" id="message-profile-btn" style="color: #00FFFF; display: none;" data-i18n="send_message">Send Message</button>
+      <button class="action-btn" id="add-profile-contact-btn" style="color: #00FFFF;" data-i18n="add_to_contacts">Add to Contacts</button>
+      <button class="action-btn" id="rename-profile-btn" data-i18n="rename_contact">Rename Contact</button>
+      <button class="action-btn" id="reset-profile-btn" data-i18n="reset_name">Reset Name</button>
     </div>
   </div>
 
@@ -178,7 +192,6 @@
     </div>
   </div>
 
-  <!-- Add Member Modal -->
   <div id="add-member-modal">
     <div class="modal-content">
       <button class="modal-close" id="close-add-member-modal-btn">×</button>
@@ -201,7 +214,7 @@
     <div class="modal-content">
       <button class="modal-close" id="close-edit-modal-btn">×</button>
       <h2 data-i18n="edit_message">Edit Message</h2>
-      <input type="text" id="edit-input" placeholder="Message..." data-i18n-placeholder="message" maxlength="1000">
+      <input type="text" id="edit-input" placeholder="Message..." data-i18n-placeholder="message" maxlength="2000">
       <button class="action-btn" id="save-edit-btn" data-i18n="save">Save</button>
     </div>
   </div>
