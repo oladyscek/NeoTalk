@@ -652,3 +652,162 @@ func getContactsWS(c *Client) {
 
 	c.send(Packet{Type: "getContactsStatus", Answer: "ok", Data: data})
 }
+
+func addUserWS(c *Client, req *Packet) {
+	if c.Name == "" {
+		c.send(Packet{Type: "addUserStatus", Answer: "not logged in"})
+		return
+	}
+
+	group, ok := addUser(c.Name, req)
+
+	if !ok {
+		c.send(Packet{Type: "addUserStatus", Answer: "failed"})
+		return
+	}
+
+	msgText := c.Name + " added " + req.Name
+
+	msgID, dbOk := addSystemMessage(req.ChatID, msgText)
+
+	members := make([]*Client, 0, len(group))
+
+	mu.Lock()
+	for _, u := range group {
+		user, exist := clients[u]
+		if exist {
+			members = append(members, user)
+		}
+	}
+	mu.Unlock()
+
+	mu.Lock()
+	r, exist := clients[req.Name]
+	mu.Unlock()
+
+	if exist {
+		r.send(Packet{Type: "newChat", ChatID: req.ChatID})
+	}
+
+	if dbOk {
+		for _, cl := range members {
+			cl.send(Packet{
+				Type:   "incomedMsg",
+				From:   "SYSTEM",
+				ChatID: req.ChatID,
+				MsgId:  int(msgID),
+				Text:   msgText,
+			})
+		}
+	}
+	c.send(Packet{Type: "addUserStatus", ChatID: req.ChatID, Answer: "ok"})
+}
+
+func delUserWS(c *Client, req *Packet) {
+	if c.Name == "" {
+		c.send(Packet{Type: "delUserStatus", Answer: "not logged in"})
+		return
+	}
+
+	group, ok := delUser(c.Name, req)
+
+	if !ok {
+		c.send(Packet{Type: "delUserStatus", Answer: "failed"})
+		return
+	}
+
+	msgText := c.Name + " deleted " + req.Name
+
+	msgID, dbOk := addSystemMessage(req.ChatID, msgText)
+
+	members := make([]*Client, 0, len(group))
+
+	mu.Lock()
+	for _, u := range group {
+		user, exist := clients[u]
+		if exist {
+			members = append(members, user)
+		}
+	}
+	mu.Unlock()
+
+	mu.Lock()
+	r, exist := clients[req.Name]
+	mu.Unlock()
+
+	if exist {
+		r.send(Packet{Type: "removedChat", ChatID: req.ChatID})
+	}
+
+	if dbOk {
+		for _, cl := range members {
+			cl.send(Packet{
+				Type:   "incomedMsg",
+				From:   "SYSTEM",
+				ChatID: req.ChatID,
+				MsgId:  int(msgID),
+				Text:   msgText,
+			})
+		}
+	}
+	c.send(Packet{Type: "delUserStatus", ChatID: req.ChatID, Answer: "ok"})
+}
+
+func renameGroupWS(c *Client, req *Packet) {
+	if c.Name == "" {
+		c.send(Packet{Type: "renameGroupStatus", Answer: "not logged in"})
+		return
+	}
+
+	group, ok := renameGroup(c.Name, req)
+
+	if !ok {
+		c.send(Packet{Type: "renameGroupStatus", Answer: "failed"})
+		return
+	}
+
+	msgText := c.Name + " set group name to " + req.Name
+
+	msgID, dbOk := addSystemMessage(req.ChatID, msgText)
+
+	members := make([]*Client, 0, len(group))
+
+	mu.Lock()
+	for _, u := range group {
+		user, exist := clients[u]
+		if exist {
+			members = append(members, user)
+		}
+	}
+	mu.Unlock()
+
+	if dbOk {
+		for _, cl := range members {
+			cl.send(Packet{Type: "renamedGroup", ChatID: req.ChatID, Name: req.Name})
+			cl.send(Packet{
+				Type:   "incomedMsg",
+				From:   "SYSTEM",
+				ChatID: req.ChatID,
+				MsgId:  int(msgID),
+				Text:   msgText,
+			})
+		}
+	}
+	c.send(Packet{Type: "renameGroupStatus", ChatID: req.ChatID, Answer: "ok"})
+}
+
+func isAdminWS(c *Client, req *Packet) {
+	if c.Name == "" {
+		c.send(Packet{Type: "isAdminStatus", Answer: "not logged in"})
+		return
+	}
+
+	ok, admin := isAdmin(c.Name, req)
+
+	if !ok {
+		c.send(Packet{Type: "isAdminStatus", Answer: "failed"})
+		return
+	}
+
+	c.send(Packet{Type: "isAdminStatus", Answer: "ok", IsAdmin: admin})
+}

@@ -1544,3 +1544,210 @@ func getContacts(name string) ([]string, bool) {
 
 	return res, true
 }
+
+func addUser(name string, req *Packet) ([]string, bool) {
+	if strings.EqualFold(req.Name, "SYSTEM") {
+		return nil, false
+	}
+
+	var isAdmin int
+
+	err := db.QueryRow(`--sql
+	SELECT is_admin from chat_members where chat_id = ? AND
+	user_id = (select id from users where name = ? COLLATE NOCASE)`,
+		req.ChatID, name).Scan(&isAdmin)
+
+	if err != nil {
+		log.Println(err)
+		return nil, false
+	}
+
+	if isAdmin == 0 {
+		return nil, false
+	}
+
+	_, err = db.Exec(`--sql
+	insert into chat_members (chat_id, user_id) values(?,
+	(select id from users where name = ? COLLATE NOCASE))`, req.ChatID, req.Name)
+
+	if err != nil {
+		log.Println(err)
+		return nil, false
+	}
+
+	rows, err := db.Query(`--sql
+		SELECT u.name FROM users u 
+		JOIN chat_members c ON
+		u.id = c.user_id
+		WHERE c.chat_id = ?`, req.ChatID)
+
+	if err != nil {
+		log.Println(err)
+		return nil, false
+	}
+
+	defer rows.Close()
+
+	var groupMem []string
+	for rows.Next() {
+		var u string
+		if err := rows.Scan(&u); err != nil {
+			log.Println("scan error:", err)
+			continue
+		}
+		groupMem = append(groupMem, u)
+	}
+
+	if err := rows.Err(); err != nil {
+		log.Println("rows error:", err)
+		return nil, false
+	}
+
+	return groupMem, true
+}
+
+func delUser(name string, req *Packet) ([]string, bool) {
+	if strings.EqualFold(req.Name, "SYSTEM") {
+		return nil, false
+	}
+
+	if strings.EqualFold(req.Name, name) {
+		return nil, false
+	}
+
+	var isAdmin int
+
+	err := db.QueryRow(`--sql
+	SELECT is_admin from chat_members where chat_id = ? AND 
+	user_id = (select id from users where name = ? COLLATE NOCASE)`,
+		req.ChatID, name).Scan(&isAdmin)
+
+	if err != nil {
+		log.Println(err)
+		return nil, false
+	}
+
+	if isAdmin == 0 {
+		return nil, false
+	}
+
+	res, err := db.Exec(`--sql
+	delete from chat_members where chat_id = ? AND
+	user_id = (select id from users where name = ? COLLATE NOCASE)`, req.ChatID, req.Name)
+
+	if err != nil {
+		log.Println(err)
+		return nil, false
+	}
+
+	n, _ := res.RowsAffected()
+	if n == 0 {
+		return nil, false
+	}
+
+	rows, err := db.Query(`--sql
+		SELECT u.name FROM users u 
+		JOIN chat_members c ON
+		u.id = c.user_id
+		WHERE c.chat_id = ?`, req.ChatID)
+
+	if err != nil {
+		log.Println(err)
+		return nil, false
+	}
+
+	defer rows.Close()
+
+	var groupMem []string
+	for rows.Next() {
+		var u string
+		if err := rows.Scan(&u); err != nil {
+			log.Println("scan error:", err)
+			continue
+		}
+		groupMem = append(groupMem, u)
+	}
+
+	if err := rows.Err(); err != nil {
+		log.Println("rows error:", err)
+		return nil, false
+	}
+
+	return groupMem, true
+}
+
+func renameGroup(name string, req *Packet) ([]string, bool) {
+	var isAdmin int
+
+	err := db.QueryRow(`--sql
+	SELECT is_admin from chat_members where chat_id = ? AND 
+	user_id = (select id from users where name = ? COLLATE NOCASE)`,
+		req.ChatID, name).Scan(&isAdmin)
+
+	if err != nil {
+		log.Println(err)
+		return nil, false
+	}
+
+	if isAdmin == 0 {
+		return nil, false
+	}
+
+	_, err = db.Exec(`--sql
+	UPDATE chats SET chatname = ? WHERE id = ? AND is_group = 1`, req.Name, req.ChatID)
+
+	if err != nil {
+		log.Println(err)
+		return nil, false
+	}
+
+	rows, err := db.Query(`--sql
+		SELECT u.name FROM users u 
+		JOIN chat_members c ON
+		u.id = c.user_id
+		WHERE c.chat_id = ?`, req.ChatID)
+
+	if err != nil {
+		log.Println(err)
+		return nil, false
+	}
+
+	defer rows.Close()
+
+	var groupMem []string
+	for rows.Next() {
+		var u string
+		if err := rows.Scan(&u); err != nil {
+			log.Println("scan error:", err)
+			continue
+		}
+		groupMem = append(groupMem, u)
+	}
+
+	if err := rows.Err(); err != nil {
+		log.Println("rows error:", err)
+		return nil, false
+	}
+
+	return groupMem, true
+}
+
+func isAdmin(name string, req *Packet) (bool, bool) {
+	var isAdm int
+
+	err := db.QueryRow(`--sql
+	SELECT is_admin from chat_members where chat_id = ? AND 
+	user_id = (select id from users where name = ? COLLATE NOCASE)`,
+		req.ChatID, name).Scan(&isAdm)
+
+	if err != nil {
+		log.Println(err)
+		return false, false
+	}
+
+	if isAdm == 0 {
+		return true, false
+	}
+
+	return true, true
+}

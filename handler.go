@@ -130,6 +130,14 @@ func handler(w http.ResponseWriter, r *http.Request) {
 			delContactWS(cl, &req)
 		case "getContacts":
 			getContactsWS(cl)
+		case "addUser":
+			addUserWS(cl, &req)
+		case "delUser":
+			delUserWS(cl, &req)
+		case "renameGroup":
+			renameGroupWS(cl, &req)
+		case "isAdmin":
+			isAdminWS(cl, &req)
 		default:
 			log.Println("unknown type:", req.Type)
 		}

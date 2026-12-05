@@ -2,13 +2,16 @@
 const translations = {
   en: {
     conn_lost: 'CONNECTION LOST. WAITING FOR NETWORK...', name: 'Name', password: 'Password', repeat_pass: 'Repeat Password',
-    log_in: 'Log In', register: 'Register', back_to_login: 'Back to Log In', create: 'Create...', new_chat: 'New Chat',
-    new_group: 'New Group', back: 'Back', username: 'Username', group_name: 'Group Name', add_member: 'Add Member (Enter)',
+    log_in: 'Log In', register: 'Register', back_to_login: 'Back to Log In', create: 'Create...', create_btn: 'Create',
+    new_chat: 'New Chat', new_group: 'New Group', back: 'Back', username: 'Username', group_name: 'Group Name',
+    add_member: 'Add Member (Enter)', add_member_title: 'Add Member',
     settings: 'Settings', profile: 'Profile', log_out: 'Log Out', change_lang: 'Change Language', enable_notifs: 'Enable Notifications',
     coming_soon: 'Coming soon..', chats: 'Chats', message: 'Message...', chat_actions: 'Chat Actions', delete_chat: 'Delete Chat',
-    leave_group: 'Leave Group', rename_contact: 'Rename Contact', reset_name: 'Reset Name', members: 'Members', no_members: 'No members found.',
+    leave_group: 'Leave Group', rename_contact: 'Rename Contact', remove_from_contacts: 'Remove from Contacts', reset_name: 'Reset Name',
+    members: 'Members', no_members: 'No members found.',
     new_name: 'New Name', enter_name: 'Enter name...', save: 'Save', edit_message: 'Edit Message', error: 'Error', ok: 'OK',
-    edit: 'Edit', copy: 'Copy', forward: 'Forward', delete: 'Delete', err_login: 'Login: ', err_reg: 'Registration: ', err_create: 'Create error: ',
+    edit: 'Edit', copy: 'Copy', forward: 'Forward', forward_to: 'Forward to...', delete: 'Delete',
+    err_login: 'Login: ', err_reg: 'Registration: ', err_create: 'Create error: ',
     err_load_members: 'Failed to load members', err_rename: 'Failed to rename', err_reset_name: 'Failed to reset name',
     err_del_msg: 'Failed to delete message.', err_del_chat: 'Failed to delete chat', err_copy: 'Failed to copy messages',
     msg_too_long: 'Message is too long!', msg_slow_down: 'Too many messages! Please wait a second.', msg_server_err: 'Server error while sending.',
@@ -17,17 +20,22 @@ const translations = {
     contacts: 'Contacts', add: 'Add', add_to_contacts: 'Add to Contacts', rename_group: 'Rename Group', change_avatar: 'Change Avatar',
     no_contacts: 'No contacts found', contact_added: 'Contact added', contact_removed: 'Contact removed',
     contact_add_err: 'User not found or already added', contact_del_err: 'Failed to remove contact',
-    send_message: 'Send Message'
+    send_message: 'Send Message',
+    forwarded_toast: 'Forwarded', cannot_forward_multiple: 'Cannot forward multiple messages',
+    name_required: 'Name required', name_format: 'Name must be 3-20 characters', password_mismatch: 'Password mismatch'
   },
   ru: {
     conn_lost: 'СОЕДИНЕНИЕ ПОТЕРЯНО. ОЖИДАНИЕ СЕТИ...', name: 'Имя', password: 'Пароль', repeat_pass: 'Повторите пароль',
-    log_in: 'Войти', register: 'Регистрация', back_to_login: 'Назад ко входу', create: 'Создать...', new_chat: 'Новый чат',
-    new_group: 'Новая группа', back: 'Назад', username: 'Имя пользователя', group_name: 'Название группы', add_member: 'Добавить (Enter)',
+    log_in: 'Войти', register: 'Регистрация', back_to_login: 'Назад ко входу', create: 'Создать...', create_btn: 'Создать',
+    new_chat: 'Новый чат', new_group: 'Новая группа', back: 'Назад', username: 'Имя пользователя', group_name: 'Название группы',
+    add_member: 'Добавить (Enter)', add_member_title: 'Добавить участника',
     settings: 'Настройки', profile: 'Профиль', log_out: 'Выйти', change_lang: 'Сменить язык', enable_notifs: 'Включить уведомления',
     coming_soon: 'Скоро...', chats: 'Чаты', message: 'Сообщение...', chat_actions: 'Действия с чатом', delete_chat: 'Удалить чат',
-    leave_group: 'Покинуть группу', rename_contact: 'Переименовать контакт', reset_name: 'Сбросить имя', members: 'Участники', no_members: 'Участники не найдены.',
+    leave_group: 'Покинуть группу', rename_contact: 'Переименовать контакт', remove_from_contacts: 'Удалить из контактов', reset_name: 'Сбросить имя',
+    members: 'Участники', no_members: 'Участники не найдены.',
     new_name: 'Новое имя', enter_name: 'Введите имя...', save: 'Сохранить', edit_message: 'Изменить сообщение', error: 'Ошибка', ok: 'ОК',
-    edit: 'Изменить', copy: 'Копировать', forward: 'Переслать', delete: 'Удалить', err_login: 'Ошибка входа: ', err_reg: 'Ошибка регистрации: ', err_create: 'Ошибка создания: ',
+    edit: 'Изменить', copy: 'Копировать', forward: 'Переслать', forward_to: 'Переслать...', delete: 'Удалить',
+    err_login: 'Ошибка входа: ', err_reg: 'Ошибка регистрации: ', err_create: 'Ошибка создания: ',
     err_load_members: 'Не удалось загрузить участников', err_rename: 'Не удалось переименовать', err_reset_name: 'Не удалось сбросить имя',
     err_del_msg: 'Не удалось удалить сообщение.', err_del_chat: 'Не удалось удалить чат', err_copy: 'Не удалось скопировать сообщения',
     msg_too_long: 'Сообщение слишком длинное!', msg_slow_down: 'Слишком много сообщений! Подождите секунду.', msg_server_err: 'Ошибка сервера при отправке.',
@@ -36,7 +44,9 @@ const translations = {
     contacts: 'Контакты', add: 'Доб.', add_to_contacts: 'В контакты', rename_group: 'Переименовать', change_avatar: 'Сменить аватарку',
     no_contacts: 'Контакты не найдены', contact_added: 'Контакт добавлен', contact_removed: 'Контакт удален',
     contact_add_err: 'Пользователь не найден или уже добавлен', contact_del_err: 'Не удалось удалить контакт',
-    send_message: 'Написать'
+    send_message: 'Написать',
+    forwarded_toast: 'Переслано', cannot_forward_multiple: 'Нельзя переслать несколько сообщений',
+    name_required: 'Введите имя', name_format: 'Имя должно быть от 3 до 20 символов', password_mismatch: 'Пароли не совпадают'
   }
 };
 
@@ -63,15 +73,16 @@ let currentChatId = null;
 let lastAppendedDate = null;
 const chatsById = {};
 let groupMembers = [];
-let customNamesMap = {}; 
+let customNamesMap = {};
 let contactsSet = new Set();
 let currentProfilePeerName = null;
-let pendingChatRedirectId = null; // For redirecting to new chat from contacts
+let pendingChatRedirectId = null;
 
 let selectedMsgIds = new Set();
 let touchTimer = null;
 let isLongPress = false;
 let chatTouchTimer = null;
+let suppressChatClick = false;
 let selectedChatIdForAction = null;
 
 let oldestMessageId = null;
@@ -87,7 +98,19 @@ let pendingEditOldText = null;
 let pendingEditNewText = null;
 let pendingRenameId = null;
 let pendingRenameName = null;
-let forwardingMsgId = null;
+let pendingContactName = null;
+
+let pendingAddContact = null;
+let pendingContactChain = null;
+
+let historyRequestChatId = null;
+let groupMembersRequestChatId = null;
+let myAdminStatus = false;
+
+let forwardQueue = [];
+let forwardTargetId = null;
+
+let pendingSends = [];
 
 // Drag selection state
 let mouseDownTarget = null;
@@ -102,11 +125,28 @@ function getDisplayName(originalName) {
   return customNamesMap[originalName] || originalName;
 }
 
+function resolveNameToOriginal(name) {
+  if (!name) return name;
+  const lower = name.toLowerCase();
+  for (const [orig, custom] of Object.entries(customNamesMap)) {
+    if (custom && custom.toLowerCase() === lower) return orig;
+  }
+  return name;
+}
+
+function isMe(name) {
+  return !!(name && myName && name.toLowerCase() === myName.toLowerCase());
+}
+
 function showToast(msg) {
   const toast = document.getElementById('toast');
   toast.textContent = msg;
   toast.classList.add('show');
   setTimeout(() => toast.classList.remove('show'), 3000);
+}
+
+function generateClientId() {
+  return Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 }
 
 function parseDate(timeStr) {
@@ -144,6 +184,7 @@ function renderView(state) {
 
   if (state.view === 'chats') {
     currentChatId = null;
+    historyRequestChatId = null;
     chatTitle.textContent = '';
     headerAvatar.textContent = '';
     sendInput.value = '';
@@ -173,10 +214,14 @@ function renderView(state) {
             headerAvatar.textContent = chat.chatName.charAt(0).toUpperCase();
           }
           oldestMessageId = null; hasMoreHistory = true; isLoadingHistory = false; lastAppendedDate = null;
+          historyRequestChatId = null;
           messagesList.innerHTML = ''; clearSelection();
           clearUnreadUI(currentChatId);
           send({ type: 'chatRead', chatId: currentChatId });
-          if (chat) send({ type: 'getHistory', chatId: currentChatId, beforeId: 0 });
+          if (chat) {
+            historyRequestChatId = currentChatId;
+            send({ type: 'getHistory', chatId: currentChatId, beforeId: 0 });
+          }
         }
       }
       break;
@@ -235,13 +280,16 @@ function connectWebSocket() {
     }
     connectionStatus.style.display = 'block';
 
+    pendingSends = [];
     const pendingEls = messagesList.querySelectorAll('.own.pending:not([data-msg-id])');
     pendingEls.forEach(el => {
       const cid = parseInt(el.dataset.chatId);
       const text = el.dataset.originalText;
       const timeStr = el.dataset.time;
-      const chat = chatsById[cid];
-      if (chat) outbox.push({ chatId: cid, text: text, timeStr: timeStr });
+      const clientId = el.dataset.clientId;
+      if (clientId && !outbox.some(m => m.clientId === clientId)) {
+        outbox.push({ chatId: cid, text, timeStr, clientId });
+      }
       el.remove();
     });
 
@@ -265,6 +313,12 @@ function connectWebSocket() {
           send({ type: 'getChats' });
           send({ type: 'getCustomNames' });
           if (!wasLoggedIn) transitionToChats();
+          else if (currentChatId) {
+            oldestMessageId = null; hasMoreHistory = true; isLoadingHistory = false; lastAppendedDate = null;
+            messagesList.innerHTML = '';
+            historyRequestChatId = currentChatId;
+            send({ type: 'getHistory', chatId: currentChatId, beforeId: 0 });
+          }
           flushOutbox();
         } else {
           localStorage.removeItem('token');
@@ -298,11 +352,10 @@ function connectWebSocket() {
         if (p.answer === 'ok') {
           customNamesMap = p.data || {};
           if (currentChatId) {
-            oldestMessageId = null;
-            hasMoreHistory = true;
-            isLoadingHistory = false;
-            lastAppendedDate = null;
+            oldestMessageId = null; hasMoreHistory = true; isLoadingHistory = false; lastAppendedDate = null;
             messagesList.innerHTML = '';
+            clearSelection();
+            historyRequestChatId = currentChatId;
             send({ type: 'getHistory', chatId: currentChatId, beforeId: 0 });
           }
           send({type: 'getChats'});
@@ -315,20 +368,87 @@ function connectWebSocket() {
           if (pendingChatRedirectId && pendingChatRedirectId > 0) {
             const targetId = pendingChatRedirectId;
             pendingChatRedirectId = null;
-            navigate('chat', { chatId: targetId });
+            if (chatsById[targetId]) navigate('chat', { chatId: targetId });
           }
         }
         break;
       case 'getHistoryStatus':
         if (p.answer === 'ok') {
+          if (historyRequestChatId !== currentChatId) { isLoadingHistory = false; break; }
           hasMoreHistory = !!p.hasMore;
           renderHistory(p.data || []);
           isLoadingHistory = false;
         } else isLoadingHistory = false;
         break;
       case 'getGroupMembersStatus':
-        if (p.answer === 'ok') renderGroupMembers(p.data);
-        else showError(t('err_load_members'));
+        if (p.answer === 'ok') {
+          if (groupMembersRequestChatId === currentChatId && groupMembersModal.style.display === 'flex') {
+            renderGroupMembers(p.data);
+          }
+        } else showError(t('err_load_members'));
+        break;
+      case 'isAdminStatus':
+        if (groupMembersRequestChatId === currentChatId && groupMembersModal.style.display === 'flex') {
+          myAdminStatus = p.answer === 'ok' && !!p.IsAdmin;
+          groupMenuBtn.style.display = myAdminStatus ? 'block' : 'none';
+          send({ type: 'getGroupMembers', chatId: currentChatId });
+        }
+        break;
+      case 'addUserStatus':
+        if (p.answer === 'ok') {
+          addMemberModal.style.display = 'none';
+          addMemberInput.value = '';
+          if (groupMembersModal.style.display === 'flex' && p.chatId === currentChatId) {
+            groupMembersRequestChatId = currentChatId;
+            send({ type: 'getGroupMembers', chatId: currentChatId });
+          }
+          send({ type: 'getChats' });
+        } else showError(t('contact_add_err'));
+        break;
+      case 'delUserStatus':
+        if (p.answer === 'ok') {
+          if (groupMembersModal.style.display === 'flex' && p.chatId === currentChatId) {
+            groupMembersRequestChatId = currentChatId;
+            send({ type: 'getGroupMembers', chatId: currentChatId });
+          }
+          send({ type: 'getChats' });
+        } else showError(t('error'));
+        break;
+      case 'renameGroupStatus':
+        if (p.answer === 'ok') {
+          renameModal.style.display = 'none';
+          renameTargetId = null;
+          send({ type: 'getChats' });
+        } else showError(t('err_rename'));
+        break;
+      case 'renamedGroup': {
+        const chat = chatsById[p.chatId];
+        if (chat) {
+          chat.chatName = p.name;
+          const li = chatList.querySelector(`li[data-chat-id="${p.chatId}"]`);
+          if (li) {
+            li.dataset.chatName = p.name;
+            const nameSpan = li.querySelector('.chat-name');
+            if (nameSpan) nameSpan.textContent = p.name;
+            const avatar = li.querySelector('.chat-avatar');
+            if (avatar) avatar.textContent = p.name.charAt(0).toUpperCase();
+          }
+          if (p.chatId === currentChatId) {
+            chatTitle.textContent = p.name;
+            headerAvatar.textContent = p.name.charAt(0).toUpperCase();
+            if (groupMembersModal.style.display === 'flex') {
+              const gmt = document.getElementById('group-members-title');
+              if (gmt) gmt.textContent = p.name;
+              if (groupAvatarPlaceholder) groupAvatarPlaceholder.textContent = p.name.charAt(0).toUpperCase();
+            }
+          }
+        } else {
+          send({ type: 'getChats' });
+        }
+        break;
+      }
+      case 'removedChat':
+        removeChatFromUI(p.chatId);
         break;
       case 'makeCustomNameStatus':
         if (p.answer === 'ok') {
@@ -358,43 +478,68 @@ function connectWebSocket() {
         break;
       case 'newChatStatus':
         if (p.answer === 'ok') {
-          if (pendingChatRedirectId === -1) {
-            pendingChatRedirectId = p.chatId;
+          if (pendingChatRedirectId === -1) pendingChatRedirectId = p.chatId;
+
+          if (pendingContactChain) {
+            const { peerName, customName } = pendingContactChain;
+            pendingContactChain = null;
+            pendingContactName = peerName;
+            send({ type: 'createContact', name: peerName });
+            send({ type: 'makeCustomName', chatId: p.chatId, name: customName });
+            send({ type: 'getChats' });
+            send({ type: 'getCustomNames' });
+          } else {
+            transitionToChats();
+            send({ type: 'getChats' });
           }
-          transitionToChats(); 
-          send({ type: 'getChats' }); 
+        } else {
+          pendingChatRedirectId = null;
+          pendingContactChain = null;
+          showError(t('err_create') + p.answer);
         }
-        else showError(t('err_create') + p.answer);
         break;
       case 'newChat':
         send({ type: 'getChats' });
         break;
       case 'msgStatus':
         if (p.answer === 'ok') {
-          if (p.msgId) {
-            const myMsgs = messagesList.querySelectorAll('.msg-row.own.pending:not([data-msg-id])');
-            if (myMsgs.length > 0) {
-              const firstMsg = myMsgs[0]; // FIFO: server responds in order
-              firstMsg.dataset.msgId = p.msgId;
-              firstMsg.classList.remove('pending');
-              updateChatPreview(p.chatId, firstMsg.dataset.originalText, myName, false, new Date().toISOString(), null);
+          const pending = pendingSends.shift();
+          if (pending) {
+            const el = messagesList.querySelector(`li.msg-row[data-client-id="${pending.clientId}"]`);
+            if (el && p.msgId) {
+              el.dataset.msgId = p.msgId;
+              el.classList.remove('pending');
             }
           }
-        } else if (p.answer === 'failed') revertLastMessage(t('msg_server_err'));
-        else if (p.answer === 'invalidMsgLength') revertLastMessage(t('msg_too_long'));
-        else if (p.answer === 'slow_down') revertLastMessage(t('msg_slow_down'));
-        else if (p.answer === 'not logged in') revertLastMessage(t('error'));
+        } else if (p.answer === 'failed')        handleMsgError(t('msg_server_err'));
+        else if (p.answer === 'invalidMsgLength') handleMsgError(t('msg_too_long'));
+        else if (p.answer === 'slow_down')        handleMsgError(t('msg_slow_down'));
+        else if (p.answer === 'not logged in')    handleMsgError(t('error'));
         break;
       case 'forwardMsgStatus':
         if (p.answer === 'ok') {
-          showToast('Forwarded');
-          if (p.chatId === currentChatId) {
-            oldestMessageId = null; hasMoreHistory = true; isLoadingHistory = false; lastAppendedDate = null;
-            messagesList.innerHTML = '';
-            send({ type: 'getHistory', chatId: currentChatId, beforeId: 0 });
+          forwardQueue.shift();
+          if (forwardQueue.length > 0 && forwardTargetId !== null) {
+            sendNextForward();
+          } else {
+            if (forwardTargetId !== null) {
+              showToast(t('forwarded_toast'));
+              if (forwardTargetId === currentChatId) {
+                oldestMessageId = null; hasMoreHistory = true; isLoadingHistory = false; lastAppendedDate = null;
+                messagesList.innerHTML = '';
+                historyRequestChatId = currentChatId;
+                send({ type: 'getHistory', chatId: currentChatId, beforeId: 0 });
+              }
+              send({ type: 'getChats' });
+            }
+            forwardQueue = [];
+            forwardTargetId = null;
           }
-          send({ type: 'getChats' });
-        } else showError(t('error'));
+        } else {
+          showError(t('error'));
+          forwardQueue = [];
+          forwardTargetId = null;
+        }
         break;
       case 'delMsg': {
         const el = messagesList.querySelector(`li.msg-row[data-msg-id="${p.msgId}"]`);
@@ -403,7 +548,10 @@ function connectWebSocket() {
         break;
       }
       case 'delMsgStatus':
-        if (p.answer === 'failed') showError(t('err_del_msg'));
+        if (p.answer === 'failed') {
+          showError(t('err_del_msg'));
+          send({ type: 'getChats' });
+        }
         break;
       case 'chatReadStatus': break;
       case 'chatRead': {
@@ -421,7 +569,7 @@ function connectWebSocket() {
       }
       case 'delChatStatus':
         if (p.answer === 'ok') removeChatFromUI(p.chatId);
-        else showError(t('err_del_chat'));
+        else { showError(t('err_del_chat')); send({ type: 'getChats' }); }
         break;
       case 'delChat': removeChatFromUI(p.chatId); break;
       case 'editMsgStatus': {
@@ -437,7 +585,11 @@ function connectWebSocket() {
           }
           clearPendingEdit();
           editModal.style.display = 'none';
-        } else if (p.answer === 'failed') showError(t('error'));
+        } else if (p.answer === 'failed') {
+          showError(t('error'));
+          clearPendingEdit();
+          editModal.style.display = 'none';
+        }
         break;
       }
       case 'editMsg': {
@@ -459,11 +611,20 @@ function connectWebSocket() {
       case 'makeContactStatus':
         if (p.answer === 'ok') {
           showToast(t('contact_added'));
-          contactsSet.add(currentProfilePeerName);
-          document.getElementById('add-profile-contact-btn').style.display = 'none';
+          const addedName = pendingContactName;
+          pendingContactName = null;
+          if (addedName) {
+            contactsSet.add(addedName);
+            if (addedName === currentProfilePeerName) {
+              document.getElementById('add-profile-contact-btn').style.display = 'none';
+            }
+          }
           send({ type: 'getContacts' });
           document.getElementById('new-contact-input').value = '';
-        } else showError(t('contact_add_err'));
+        } else {
+          pendingContactName = null;
+          showError(t('contact_add_err'));
+        }
         break;
       case 'delContactStatus':
         if (p.answer === 'ok') {
@@ -508,11 +669,31 @@ function flushOutbox() {
   outbox = [];
   msgsToSend.forEach(msg => {
     executeSend(msg);
+    pendingSends.push({ chatId: msg.chatId, clientId: msg.clientId, text: msg.text, timeStr: msg.timeStr });
     if (msg.chatId === currentChatId) {
-      const li = addMessage(myName, msg.text, null, msg.timeStr);
-      li.classList.add('pending');
+      const existing = msg.clientId
+        ? messagesList.querySelector(`li[data-client-id="${msg.clientId}"]`)
+        : null;
+      if (!existing) {
+        const li = addMessage(myName, msg.text, null, msg.timeStr);
+        li.classList.add('pending');
+        if (msg.clientId) li.dataset.clientId = msg.clientId;
+      }
     }
   });
+}
+
+function handleMsgError(errorMsg) {
+  showError(errorMsg);
+  const pending = pendingSends.shift();
+  if (!pending) return;
+  const el = messagesList.querySelector(`li.msg-row[data-client-id="${pending.clientId}"]`);
+  if (el) el.remove();
+  if (pending.chatId === currentChatId && !sendInput.value.trim()) {
+    sendInput.value = pending.text;
+    sendInput.focus();
+  }
+  send({ type: 'getChats' });
 }
 
 // ================== DOM ELEMENTS ==================
@@ -591,6 +772,11 @@ const closeProfileModalBtn = document.getElementById('close-profile-modal-btn');
 const addProfileContactBtn = document.getElementById('add-profile-contact-btn');
 const messageProfileBtn = document.getElementById('message-profile-btn');
 
+const addContactModal = document.getElementById('add-contact-modal');
+const closeAddContactModalBtn = document.getElementById('close-add-contact-modal-btn');
+const addContactNameInput = document.getElementById('add-contact-name-input');
+const saveAddContactBtn = document.getElementById('save-add-contact-btn');
+
 const groupMembersModal = document.getElementById('group-members-modal');
 const closeGroupMembersModalBtn = document.getElementById('close-group-members-modal-btn');
 const groupMenuBtn = document.getElementById('group-menu-btn');
@@ -634,25 +820,72 @@ errorModal.onclick = (e) => { if (e.target === errorModal) errorModal.style.disp
 closeForwardModalBtn.onclick = () => forwardModal.style.display = 'none';
 forwardModal.onclick = (e) => { if (e.target === forwardModal) forwardModal.style.display = 'none'; };
 
-function openForwardModal(msgId) {
-  forwardingMsgId = msgId;
+function openForwardModal(msgIds) {
+  forwardQueue = Array.isArray(msgIds) ? [...msgIds] : [msgIds];
+  forwardTargetId = null;
   forwardChatList.innerHTML = '';
-  
-  if (Object.keys(chatsById).length === 0) {
-    forwardChatList.innerHTML = `<li style="justify-content:center; border:none;">${t('no_chats')}</li>`;
+
+  const chatsArr = Object.values(chatsById);
+  if (chatsArr.length === 0) {
+    const li = document.createElement('li');
+    li.style.justifyContent = 'center';
+    li.style.border = 'none';
+    li.textContent = t('no_chats');
+    forwardChatList.appendChild(li);
   } else {
-    Object.values(chatsById).forEach(chat => {
+    chatsArr.forEach(chat => {
       const li = document.createElement('li');
-      li.textContent = chat.chatName;
-      li.style.cursor = 'pointer';
+      li.dataset.chatId = chat.id;
+
+      const avatar = document.createElement('div');
+      avatar.className = 'chat-avatar';
+      avatar.textContent = chat.chatName.charAt(0).toUpperCase();
+      li.appendChild(avatar);
+
+      const infoDiv = document.createElement('div');
+      infoDiv.className = 'chat-info';
+
+      const topDiv = document.createElement('div');
+      topDiv.className = 'chat-top';
+
+      const nameSpan = document.createElement('span');
+      nameSpan.className = 'chat-name';
+      nameSpan.textContent = chat.chatName;
+      topDiv.appendChild(nameSpan);
+
+      const metaSpan = document.createElement('span');
+      metaSpan.className = 'chat-meta';
+      const timeEl = document.createElement('span');
+      timeEl.textContent = formatMsgTime(chat.lastUsed);
+      metaSpan.appendChild(timeEl);
+      topDiv.appendChild(metaSpan);
+      infoDiv.appendChild(topDiv);
+
+      const bottomDiv = document.createElement('div');
+      bottomDiv.className = 'chat-bottom';
+      const msgSpan = document.createElement('span');
+      msgSpan.className = 'chat-last-msg';
+      msgSpan.textContent = chat.lastMsg || '';
+      bottomDiv.appendChild(msgSpan);
+      infoDiv.appendChild(bottomDiv);
+
+      li.appendChild(infoDiv);
+
       li.onclick = () => {
-        send({ type: 'forwardMsg', chatId: chat.id, forwardMsgId: forwardingMsgId });
+        forwardTargetId = chat.id;
         forwardModal.style.display = 'none';
+        sendNextForward();
       };
+
       forwardChatList.appendChild(li);
     });
   }
   forwardModal.style.display = 'flex';
+}
+
+function sendNextForward() {
+  if (forwardTargetId === null || forwardQueue.length === 0) return;
+  send({ type: 'forwardMsg', chatId: forwardTargetId, forwardMsgId: forwardQueue[0] });
 }
 
 // ================== SCREEN NAVIGATION ==================
@@ -695,15 +928,12 @@ contactsModal.onclick = (e) => { if (e.target === contactsModal) contactsModal.s
 
 addContactBtn.onclick = () => {
   const name = newContactInput.value.trim();
-  if (name) send({ type: 'createContact', name });
-};
-newContactInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') addContactBtn.click(); });
-
-addProfileContactBtn.onclick = () => {
-  if (currentProfilePeerName) {
-    send({ type: 'createContact', name: currentProfilePeerName });
+  if (name) {
+    pendingContactName = name;
+    send({ type: 'createContact', name });
   }
 };
+newContactInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') addContactBtn.click(); });
 
 messageProfileBtn.onclick = () => {
   if (currentProfilePeerName) {
@@ -713,6 +943,63 @@ messageProfileBtn.onclick = () => {
   }
 };
 
+// ================== ADD CONTACT MODAL ==================
+function closeAddContactModal() {
+  addContactModal.style.display = 'none';
+  pendingAddContact = null;
+}
+
+closeAddContactModalBtn.onclick = closeAddContactModal;
+addContactModal.onclick = (e) => { if (e.target === addContactModal) closeAddContactModal(); };
+
+addProfileContactBtn.onclick = () => {
+  if (!currentProfilePeerName) return;
+  const chat = Object.values(chatsById).find(x => !x.isGroup && x.peerName === currentProfilePeerName);
+  pendingAddContact = {
+    peerName: currentProfilePeerName,
+    chatId: chat ? chat.id : null
+  };
+  addContactNameInput.value = getDisplayName(currentProfilePeerName);
+  profileModal.style.display = 'none';
+  addContactModal.style.display = 'flex';
+  addContactNameInput.focus();
+  try { addContactNameInput.setSelectionRange(addContactNameInput.value.length, addContactNameInput.value.length); } catch {}
+};
+
+saveAddContactBtn.onclick = () => {
+  if (!pendingAddContact) { closeAddContactModal(); return; }
+
+  const { peerName, chatId } = pendingAddContact;
+  const rawName = addContactNameInput.value.trim();
+  const currentDisplay = getDisplayName(peerName);
+
+  closeAddContactModal();
+
+  const isNoRename = !rawName
+    || rawName.toLowerCase() === peerName.toLowerCase()
+    || rawName.toLowerCase() === currentDisplay.toLowerCase();
+
+  if (isNoRename) {
+    pendingContactName = peerName;
+    send({ type: 'createContact', name: peerName });
+    return;
+  }
+
+  if (chatId) {
+    pendingContactName = peerName;
+    send({ type: 'createContact', name: peerName });
+    send({ type: 'makeCustomName', chatId, name: rawName });
+    send({ type: 'getCustomNames' });
+  } else {
+    pendingContactChain = { peerName, customName: rawName };
+    send({ type: 'createChat', to: peerName, isGroup: false });
+  }
+};
+
+addContactNameInput.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') saveAddContactBtn.click();
+});
+
 // ================== PROFILE LOGIC ==================
 function openProfile(peerName) {
   currentProfilePeerName = peerName;
@@ -720,26 +1007,24 @@ function openProfile(peerName) {
   document.getElementById('profile-avatar').textContent = getDisplayName(peerName).charAt(0).toUpperCase();
 
   const chat = Object.values(chatsById).find(x => !x.isGroup && x.peerName === peerName);
+  const isContact = contactsSet.has(peerName);
+  const hasChat = !!chat;
 
   const renameBtn = document.getElementById('rename-profile-btn');
-  const resetBtn = document.getElementById('reset-profile-btn');
+  const removeBtn = document.getElementById('remove-profile-contact-btn');
+  const addBtn = document.getElementById('add-profile-contact-btn');
 
-  if (chat) {
-    renameTargetId = chat.id;
-    renameBtn.style.display = 'block';
-    resetBtn.style.display = 'block';
-    messageProfileBtn.style.display = 'none';
+  renameTargetId = hasChat ? chat.id : null;
+
+  messageProfileBtn.style.display = hasChat ? 'none' : 'block';
+  addBtn.style.display = isContact ? 'none' : 'block';
+
+  if (isContact) {
+    renameBtn.style.display = hasChat ? 'block' : 'none';
+    removeBtn.style.display = 'block';
   } else {
-    renameTargetId = null;
     renameBtn.style.display = 'none';
-    resetBtn.style.display = 'none';
-    messageProfileBtn.style.display = 'block';
-  }
-
-  if (contactsSet.has(peerName)) {
-    addProfileContactBtn.style.display = 'none';
-  } else {
-    addProfileContactBtn.style.display = 'block';
+    removeBtn.style.display = 'none';
   }
 
   profileModal.style.display = 'flex';
@@ -753,7 +1038,10 @@ chatHeaderInfo.onclick = () => {
     document.getElementById('group-members-title').textContent = chat.chatName;
     if (groupAvatarPlaceholder) groupAvatarPlaceholder.textContent = chat.chatName.charAt(0).toUpperCase();
     groupMembersModal.style.display = 'flex';
-    send({ type: 'getGroupMembers', chatId: currentChatId });
+    myAdminStatus = false;
+    groupMenuBtn.style.display = 'none';
+    groupMembersRequestChatId = currentChatId;
+    send({ type: 'isAdmin', chatId: currentChatId });
   } else {
     openProfile(chat.peerName);
   }
@@ -772,9 +1060,16 @@ document.getElementById('rename-profile-btn').onclick = () => {
   renameInput.focus();
 };
 
-document.getElementById('reset-profile-btn').onclick = () => {
-  if (!renameTargetId) return;
-  send({ type: 'delCustomName', chatId: renameTargetId });
+document.getElementById('remove-profile-contact-btn').onclick = () => {
+  if (!currentProfilePeerName) return;
+  const peerName = currentProfilePeerName;
+  const chat = Object.values(chatsById).find(x => !x.isGroup && x.peerName === peerName);
+
+  send({ type: 'delContact', name: peerName });
+  if (customNamesMap[peerName] && chat) {
+    send({ type: 'delCustomName', chatId: chat.id });
+  }
+  profileModal.style.display = 'none';
 };
 
 closeRenameModalBtn.onclick = () => renameModal.style.display = 'none';
@@ -782,11 +1077,15 @@ renameModal.onclick = (e) => { if (e.target === renameModal) renameModal.style.d
 
 saveRenameBtn.onclick = () => {
   const newName = renameInput.value.trim();
-  if (newName && renameTargetId) {
+  if (!newName || !renameTargetId) { renameModal.style.display = 'none'; return; }
+  const chat = chatsById[renameTargetId];
+  if (chat && chat.isGroup) {
+    send({ type: 'renameGroup', chatId: renameTargetId, name: newName });
+  } else {
     pendingRenameId = renameTargetId;
     pendingRenameName = newName;
     send({ type: 'makeCustomName', chatId: renameTargetId, name: newName });
-  } else renameModal.style.display = 'none';
+  }
 };
 
 renameInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') saveRenameBtn.click(); });
@@ -837,12 +1136,12 @@ closeAddMemberModalBtn.onclick = () => addMemberModal.style.display = 'none';
 addMemberModal.onclick = (e) => { if (e.target === addMemberModal) addMemberModal.style.display = 'none'; };
 
 saveAddMemberBtn.onclick = () => {
-  const name = addMemberInput.value.trim();
-  if (name) {
-    showToast(t('coming_soon'));
-    addMemberModal.style.display = 'none';
-  }
+  const raw = addMemberInput.value.trim();
+  if (!raw || !currentChatId) return;
+  const original = resolveNameToOriginal(raw);
+  send({ type: 'addUser', chatId: currentChatId, name: original });
 };
+addMemberInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') saveAddMemberBtn.click(); });
 
 // ================== EDIT MESSAGE ==================
 function startEditMessage(msgId) {
@@ -881,7 +1180,7 @@ function applyEditToDOM(msgId, newText) {
   const li = messagesList.querySelector(`li.msg-row[data-msg-id="${msgId}"]`);
   if (!li) return null;
   const textSpan = li.querySelector('.msg-text');
-  
+
   if (textSpan) textSpan.textContent = newText;
   li.dataset.originalText = newText;
 
@@ -899,7 +1198,7 @@ function applyEditToDOM(msgId, newText) {
 // ================== AUTHENTICATION ==================
 loginBtn.onclick = () => {
   const name = loginNameInput.value.trim();
-  if (!name) return showError(t('name') + ' required');
+  if (!name) return showError(t('name_required'));
   send({ type: 'login', name, password: loginPassInput.value });
 };
 
@@ -907,8 +1206,8 @@ registerBtn.onclick = () => {
   const name  = regNameInput.value.trim();
   const pass  = regPassInput.value;
   const pass2 = regPass2Input.value;
-  if (!/^[a-zA-Z0-9_а-яА-ЯёЁ]{3,20}$/.test(name)) return showError('Name must be 3-20 characters');
-  if (pass !== pass2) return showError(t('password') + ' mismatch');
+  if (!/^[a-zA-Z0-9_а-яА-ЯёЁ]{3,20}$/.test(name)) return showError(t('name_format'));
+  if (pass !== pass2) return showError(t('password_mismatch'));
   send({ type: 'reg', name, password: pass });
 };
 
@@ -922,8 +1221,25 @@ settingsLangBtn.onclick = () => {
   localStorage.setItem('lang', currentLang);
   applyTranslations();
   renderChatList(Object.values(chatsById));
+  reRenderLocaleDependentMessages();
 };
 settingsLogoutBtn.onclick = () => { localStorage.removeItem('token'); location.reload(); };
+
+function reRenderLocaleDependentMessages() {
+  document.querySelectorAll('.messages li.date-divider').forEach(el => {
+    const anchor = el.dataset.anchorTime;
+    if (anchor) el.textContent = formatDateDivider(anchor);
+  });
+  document.querySelectorAll('.messages li.system-msg').forEach(el => {
+    const raw = el.dataset.rawText;
+    if (!raw) return;
+    if (currentLang === 'ru' && raw.endsWith(' left the group')) {
+      el.textContent = raw.replace(' left the group', ` ${t('left_group')}`);
+    } else {
+      el.textContent = raw;
+    }
+  });
+}
 
 // ================== CHAT CREATION ==================
 newChatBtn.onclick = showNewChoice;
@@ -935,7 +1251,7 @@ function renderChips() {
   groupMembers.forEach((name, index) => {
     const chip = document.createElement('div');
     chip.className = 'group-chip';
-    chip.textContent = name;
+    chip.textContent = getDisplayName(name);
     const btn = document.createElement('button');
     btn.textContent = '×';
     btn.onclick = () => { groupMembers.splice(index, 1); renderChips(); };
@@ -947,8 +1263,13 @@ function renderChips() {
 function cleanMemberName(str) { return str.replace(/[\s,]+/g, ''); }
 
 function addMemberFromInput() {
-  const name = cleanMemberName(newGroupMemberInput.value);
-  if (name && !groupMembers.includes(name)) { groupMembers.push(name); renderChips(); }
+  const raw = cleanMemberName(newGroupMemberInput.value);
+  if (!raw) { newGroupMemberInput.value = ''; return; }
+  const original = resolveNameToOriginal(raw);
+  if (original && !groupMembers.some(x => x.toLowerCase() === original.toLowerCase())) {
+    groupMembers.push(original);
+    renderChips();
+  }
   newGroupMemberInput.value = '';
 }
 
@@ -958,7 +1279,10 @@ newGroupMemberInput.addEventListener('keydown', (e) => {
 
 createChatBtn.onclick = () => {
   const name = newChatInput.value.trim();
-  if (name) send({ type: 'createChat', to: name, isGroup: false });
+  if (name) {
+    pendingChatRedirectId = -1;
+    send({ type: 'createChat', to: name, isGroup: false });
+  }
 };
 
 createGroupBtn.onclick = () => {
@@ -966,6 +1290,7 @@ createGroupBtn.onclick = () => {
   const gName = newGroupName.value.trim();
   if (!gName) return showError(t('group_name') + ' required');
   if (groupMembers.length === 0) return showError(t('add_member'));
+  pendingChatRedirectId = -1;
   send({ type: 'createChat', isGroup: true, name: gName, data: groupMembers });
 };
 
@@ -973,7 +1298,7 @@ createGroupBtn.onclick = () => {
 function renderGroupMembers(members) {
   const list = document.getElementById('group-members-list');
   list.innerHTML = '';
-  
+
   if (!members || members.length === 0) {
     list.innerHTML = `<li style="justify-content:center; border:none;">${t('no_members')}</li>`;
     return;
@@ -982,7 +1307,7 @@ function renderGroupMembers(members) {
   members.forEach(m => {
     const li = document.createElement('li');
     li.className = 'member-item';
-    
+
     const leftSide = document.createElement('div');
     leftSide.style.display = 'flex';
     leftSide.style.alignItems = 'center';
@@ -992,20 +1317,25 @@ function renderGroupMembers(members) {
     avatar.className = 'chat-avatar';
     const displayName = getDisplayName(m);
     avatar.textContent = displayName.charAt(0).toUpperCase();
-    
+
     const name = document.createElement('span');
     name.textContent = displayName;
-    
+
     leftSide.appendChild(avatar);
     leftSide.appendChild(name);
-
-    const delBtn = document.createElement('button');
-    delBtn.className = 'remove-member-btn';
-    delBtn.textContent = '×';
-    delBtn.onclick = () => showToast(t('coming_soon'));
-
     li.appendChild(leftSide);
-    li.appendChild(delBtn);
+
+    if (myAdminStatus && !isMe(m)) {
+      const delBtn = document.createElement('button');
+      delBtn.className = 'remove-member-btn';
+      delBtn.textContent = '×';
+      delBtn.onclick = () => {
+        if (!currentChatId) return;
+        send({ type: 'delUser', chatId: currentChatId, name: m });
+      };
+      li.appendChild(delBtn);
+    }
+
     list.appendChild(li);
   });
 }
@@ -1017,7 +1347,7 @@ function renderContacts(contacts) {
     contactsList.innerHTML = `<li class="member-item" style="justify-content:center; border:none;">${t('no_contacts')}</li>`;
     return;
   }
-  
+
   contacts.forEach(c => {
     const li = document.createElement('li');
     li.className = 'member-item';
@@ -1046,15 +1376,13 @@ function renderContacts(contacts) {
     delBtn.onclick = (e) => {
       e.stopPropagation();
       send({ type: 'delContact', name: c });
+      const chat = Object.values(chatsById).find(x => !x.isGroup && x.peerName === c);
+      if (customNamesMap[c] && chat) send({ type: 'delCustomName', chatId: chat.id });
     };
 
     li.appendChild(leftSide);
     li.appendChild(delBtn);
-
-    li.onclick = () => {
-      openProfile(c);
-    };
-
+    li.onclick = () => openProfile(c);
     contactsList.appendChild(li);
   });
 }
@@ -1109,7 +1437,7 @@ function updateChatPreview(chatId, text, sender, isRead, timeStr, forwardedFrom)
     const displaySender = getDisplayName(sender);
     let prefix = '';
     if (forwardedFrom) prefix = '[Fwd] ';
-    
+
     if (chat.isGroup && sender && sender !== 'SYSTEM' && sender !== myName) {
       msgSpan.textContent = displaySender + ': ' + prefix + text;
     } else {
@@ -1130,6 +1458,7 @@ function renderChatList(chats) {
     headerAvatar.textContent = '';
     messagesList.innerHTML = '';
     currentChatId = null;
+    historyRequestChatId = null;
     document.body.classList.remove('show-mobile-chat');
     document.querySelector('.chat').classList.add('empty-chat');
     return;
@@ -1181,13 +1510,23 @@ function renderChatList(chats) {
     if (c.id === currentChatId) li.classList.add('active');
   });
 
-  if (currentChatId && chatsById[currentChatId]) {
+  if (currentChatId && !chatsById[currentChatId]) {
+    currentChatId = null;
+    historyRequestChatId = null;
+    chatTitle.textContent = '';
+    headerAvatar.textContent = '';
+    messagesList.innerHTML = '';
+    document.body.classList.remove('show-mobile-chat');
+    document.querySelector('.chat').classList.add('empty-chat');
+    history.replaceState({ view: 'chats' }, '');
+  } else if (currentChatId && chatsById[currentChatId]) {
     chatTitle.textContent = chatsById[currentChatId].chatName;
     headerAvatar.textContent = chatsById[currentChatId].chatName.charAt(0).toUpperCase();
   }
 }
 
 chatList.onclick = (e) => {
+  if (suppressChatClick) { suppressChatClick = false; return; }
   const li = e.target.closest('li');
   if (li) {
     const chatId = parseInt(li.dataset.chatId);
@@ -1202,7 +1541,11 @@ chatList.addEventListener('contextmenu', (e) => {
 
 chatList.addEventListener('touchstart', (e) => {
   const li = e.target.closest('li'); if (!li) return;
-  chatTouchTimer = setTimeout(() => { openChatContextMenu(li); if (navigator.vibrate) navigator.vibrate(50); }, 500);
+  chatTouchTimer = setTimeout(() => {
+    suppressChatClick = true;
+    openChatContextMenu(li);
+    if (navigator.vibrate) navigator.vibrate(50);
+  }, 500);
 }, { passive: true });
 
 chatList.addEventListener('touchend', () => clearTimeout(chatTouchTimer));
@@ -1243,21 +1586,24 @@ messagesList.onscroll = () => {
   if (dotsMenu.classList.contains('open')) closeDotsMenu();
   if (messagesList.scrollTop === 0 && hasMoreHistory && !isLoadingHistory && currentChatId && oldestMessageId) {
     isLoadingHistory = true;
+    historyRequestChatId = currentChatId;
     send({ type: 'getHistory', chatId: currentChatId, beforeId: oldestMessageId });
   }
 };
 
 function createMessageEl(sender, text, msgId, timeStr, isRead, isEdited, forwardedFrom) {
   const li = document.createElement('li');
-  
+
   if (sender === 'SYSTEM') {
     li.className = 'system-msg';
+    li.dataset.rawText = text;
     let sysText = text;
-    if (currentLang === 'ru' && sysText.endsWith(" left the group")) {
-      sysText = sysText.replace(" left the group", ` ${t('left_group')}`);
+    if (currentLang === 'ru' && sysText.endsWith(' left the group')) {
+      sysText = sysText.replace(' left the group', ` ${t('left_group')}`);
     }
     li.textContent = sysText;
     if (msgId) li.dataset.msgId = msgId;
+    if (currentChatId) li.dataset.chatId = currentChatId;
     return li;
   }
 
@@ -1323,7 +1669,7 @@ function createMessageEl(sender, text, msgId, timeStr, isRead, isEdited, forward
   li.appendChild(contentWrapper);
 
   if (msgId) li.dataset.msgId = msgId;
-  if (sender === myName && currentChatId) li.dataset.chatId = currentChatId;
+  if (currentChatId) li.dataset.chatId = currentChatId;
   return li;
 }
 
@@ -1339,12 +1685,15 @@ function renderHistory(msgs) {
       const dateStr = getDateStr(m.time);
       if (dateStr !== currentBatchDate) {
         const divider = document.createElement('li'); divider.className = 'date-divider';
-        divider.textContent = formatDateDivider(m.time); fragment.appendChild(divider); currentBatchDate = dateStr;
+        divider.dataset.anchorTime = m.time;
+        divider.textContent = formatDateDivider(m.time);
+        fragment.appendChild(divider); currentBatchDate = dateStr;
       }
       fragment.appendChild(createMessageEl(m.sender, m.message, m.id, m.time, m.isRead, m.isEdited, m.forwardedFrom));
     }
     messagesList.insertBefore(fragment, messagesList.firstChild);
     messagesList.scrollTop += (messagesList.scrollHeight - prevHeight);
+    dedupDateDividers();
   } else {
     messagesList.innerHTML = '';
     let currentBatchDate = null;
@@ -1353,7 +1702,9 @@ function renderHistory(msgs) {
       const dateStr = getDateStr(m.time);
       if (dateStr !== currentBatchDate) {
         const divider = document.createElement('li'); divider.className = 'date-divider';
-        divider.textContent = formatDateDivider(m.time); messagesList.appendChild(divider); currentBatchDate = dateStr;
+        divider.dataset.anchorTime = m.time;
+        divider.textContent = formatDateDivider(m.time);
+        messagesList.appendChild(divider); currentBatchDate = dateStr;
       }
       messagesList.appendChild(createMessageEl(m.sender, m.message, m.id, m.time, m.isRead, m.isEdited, m.forwardedFrom));
     }
@@ -1363,11 +1714,33 @@ function renderHistory(msgs) {
   oldestMessageId = msgs[0].id;
 }
 
+function dedupDateDividers() {
+  const children = Array.from(messagesList.children);
+  let lastMsgDate = null;
+  const toRemove = [];
+  children.forEach((el, i) => {
+    if (el.classList.contains('date-divider')) {
+      let nextDate = null;
+      for (let j = i + 1; j < children.length; j++) {
+        if (children[j].classList.contains('msg-row') || children[j].classList.contains('system-msg')) {
+          nextDate = children[j].dataset.time ? getDateStr(children[j].dataset.time) : null;
+          break;
+        }
+      }
+      if (!nextDate || nextDate === lastMsgDate) toRemove.push(el);
+    } else if (el.classList.contains('msg-row') || el.classList.contains('system-msg')) {
+      lastMsgDate = el.dataset.time ? getDateStr(el.dataset.time) : null;
+    }
+  });
+  toRemove.forEach(el => el.remove());
+}
+
 function addMessage(sender, text, msgId, timeStr, isEdited = false, forwardedFrom = '') {
   const isAtBottom = messagesList.scrollHeight - messagesList.scrollTop - messagesList.clientHeight < 50;
   const msgDate = getDateStr(timeStr);
-  if (lastAppendedDate && msgDate !== lastAppendedDate) {
+  if (lastAppendedDate === null || msgDate !== lastAppendedDate) {
     const divider = document.createElement('li'); divider.className = 'date-divider';
+    divider.dataset.anchorTime = timeStr;
     divider.textContent = formatDateDivider(timeStr); messagesList.appendChild(divider);
   }
   const li = createMessageEl(sender, text, msgId, timeStr, false, isEdited, forwardedFrom);
@@ -1387,39 +1760,30 @@ sendForm.onsubmit = (e) => {
   closeMsgPopover();
 
   const timeStr = new Date().toISOString();
-  const msgObj = { chatId: currentChatId, text: text, timeStr: timeStr };
+  const clientId = generateClientId();
+  const msgObj = { chatId: currentChatId, text, timeStr, clientId };
 
   if (ws && ws.readyState === WebSocket.OPEN) {
     executeSend(msgObj);
-    const li = addMessage(myName, text, null, timeStr);
-    li.classList.add('pending');
-    updateChatPreview(currentChatId, text, myName, false, timeStr, null);
+    pendingSends.push({ chatId: currentChatId, clientId, text, timeStr });
   } else {
     outbox.push(msgObj);
-    const li = addMessage(myName, text, null, timeStr);
-    li.classList.add('pending');
-    updateChatPreview(currentChatId, text, myName, false, timeStr, null);
   }
+
+  const li = addMessage(myName, text, null, timeStr);
+  li.classList.add('pending');
+  li.dataset.clientId = clientId;
+  updateChatPreview(currentChatId, text, myName, false, timeStr, null);
+
   sendInput.value = '';
   sendInput.focus();
 };
 
-function revertLastMessage(errorMsg) {
-  showError(errorMsg);
-  const myMsgs = messagesList.querySelectorAll('.msg-row.own.pending:not([data-msg-id])');
-  if (myMsgs.length > 0) {
-    const firstMsg = myMsgs[0];
-    const originalText = firstMsg.dataset.originalText;
-    if (sendInput.value.trim() === '') { sendInput.value = originalText; sendInput.focus(); }
-    firstMsg.remove();
-  }
-}
-
 function handleIncomingMsg(p) {
   const msgId = p.msgId || p.id;
   const timeStr = p.time || new Date().toISOString();
-  let targetChatId = p.chatId;
-  
+  const targetChatId = p.chatId;
+
   if (!targetChatId) return;
 
   if (targetChatId === currentChatId) {
@@ -1434,8 +1798,10 @@ function handleIncomingMsg(p) {
       if (count === 99) count = 100; else if (count < 99) count++;
       setUnreadUI(targetChatId, count);
       updateChatPreview(targetChatId, p.text, p.from, false, timeStr, p.forwardedFrom);
+    } else {
+      send({ type: 'getChats' });
     }
-    if (document.hidden && Notification.permission === 'granted') {
+    if (document.hidden && 'Notification' in window && Notification.permission === 'granted') {
       const notification = new Notification(getDisplayName(p.from), { body: p.text, icon: '/favicon.png' });
       notification.onclick = () => { window.focus(); notification.close(); };
     }
@@ -1515,6 +1881,8 @@ messagesList.addEventListener('touchcancel', () => clearTimeout(touchTimer));
 messagesList.addEventListener('click', (e) => {
   if (wasDragging) { wasDragging = false; return; }
   if (msgPopover.classList.contains('open')) return;
+  if (isLongPress) { isLongPress = false; return; }
+
   const li = e.target.closest('li.msg-row');
   if (selectedMsgIds.size > 0) {
     if (isTouchDevice && li && li.dataset.msgId) toggleSelection(li);
@@ -1522,7 +1890,6 @@ messagesList.addEventListener('click', (e) => {
     return;
   }
   if (!isTouchDevice) return;
-  if (isLongPress) { isLongPress = false; return; }
   if (!li || !li.dataset.msgId) return;
   e.stopPropagation();
   if (openPopoverMsgId === li.dataset.msgId) closeMsgPopover();
@@ -1582,10 +1949,10 @@ function openMsgPopover(li, x, y) {
 
   const forwardBtn = document.createElement('button');
   forwardBtn.textContent = t('forward');
-  forwardBtn.onclick = (ev) => { 
-    ev.stopPropagation(); 
-    openForwardModal(parseInt(msgId)); 
-    closeMsgPopover(); 
+  forwardBtn.onclick = (ev) => {
+    ev.stopPropagation();
+    openForwardModal([parseInt(msgId)]);
+    closeMsgPopover();
   };
   msgPopover.appendChild(forwardBtn);
 
@@ -1617,15 +1984,11 @@ function openDotsMenu() {
 
   const forwardBtn = document.createElement('button');
   forwardBtn.textContent = t('forward');
-  forwardBtn.onclick = (ev) => { 
-    ev.stopPropagation(); 
-    if (selectedMsgIds.size > 1) {
-      showToast("Cannot forward multiple messages");
-    } else {
-      const id = Array.from(selectedMsgIds)[0];
-      openForwardModal(parseInt(id));
-    }
-    closeDotsMenu(); 
+  forwardBtn.onclick = (ev) => {
+    ev.stopPropagation();
+    const ids = Array.from(selectedMsgIds).map(x => parseInt(x));
+    openForwardModal(ids);
+    closeDotsMenu();
   };
   dotsMenu.appendChild(forwardBtn);
 
@@ -1678,6 +2041,7 @@ document.addEventListener('keydown', (e) => {
     else if (dotsMenu.classList.contains('open')) closeDotsMenu();
     else if (chatContextModal.style.display === 'flex') chatContextModal.style.display = 'none';
     else if (profileModal.style.display === 'flex') profileModal.style.display = 'none';
+    else if (addContactModal.style.display === 'flex') closeAddContactModal();
     else if (groupMembersModal.style.display === 'flex') { groupMembersModal.style.display = 'none'; groupMenuDropdown.classList.remove('open'); }
     else if (contactsModal.style.display === 'flex') contactsModal.style.display = 'none';
     else if (addMemberModal.style.display === 'flex') addMemberModal.style.display = 'none';
@@ -1723,15 +2087,23 @@ function urlBase64ToUint8Array(base64String) {
 }
 
 async function subscribeToPush() {
-  const permission = await Notification.requestPermission();
-  if (permission !== 'granted') return showError(t('no_permission'));
-  const res = await fetch('/api/vapid_public');
-  const publicKey = await res.text();
-  const reg = await navigator.serviceWorker.ready;
-  const sub = await reg.pushManager.subscribe({
-    userVisibleOnly: true,
-    applicationServerKey: urlBase64ToUint8Array(publicKey)
-  });
-  send({ type: 'savePushSub', data: sub });
-  showToast(t('notifs_enabled'));
+  if (!('Notification' in window) || !('serviceWorker' in navigator) || !('PushManager' in window)) {
+    return showError(t('error'));
+  }
+  try {
+    const permission = await Notification.requestPermission();
+    if (permission !== 'granted') return showError(t('no_permission'));
+    const res = await fetch('/api/vapid_public');
+    if (!res.ok) return showError(t('error'));
+    const publicKey = await res.text();
+    const reg = await navigator.serviceWorker.ready;
+    const sub = await reg.pushManager.subscribe({
+      userVisibleOnly: true,
+      applicationServerKey: urlBase64ToUint8Array(publicKey)
+    });
+    send({ type: 'savePushSub', data: sub });
+    showToast(t('notifs_enabled'));
+  } catch (e) {
+    showError(t('error'));
+  }
 }

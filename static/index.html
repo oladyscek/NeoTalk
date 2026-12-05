@@ -56,7 +56,7 @@
       <button class="modal-close" onclick="history.back()">×</button>
       <h2 data-i18n="new_chat">New Chat</h2>
       <input id="new-chat-input" placeholder="Username" data-i18n-placeholder="username" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other">
-      <button id="create-chat-btn" data-i18n="create">Create</button>
+      <button id="create-chat-btn" data-i18n="create_btn">Create</button>
       <button id="cancel-chat-btn" data-i18n="back">Back</button>
     </div>
   </div>
@@ -68,7 +68,7 @@
       <input id="new-group-name" placeholder="Group Name" data-i18n-placeholder="group_name" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other">
       <div id="group-chips-container"></div>
       <input id="new-group-member-input" placeholder="Add Member (Enter)" data-i18n-placeholder="add_member" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other">
-      <button id="create-group-btn" data-i18n="create">Create</button>
+      <button id="create-group-btn" data-i18n="create_btn">Create</button>
       <button id="cancel-group-btn" data-i18n="back">Back</button>
     </div>
   </div>
@@ -133,7 +133,7 @@
   <div id="dots-menu" class="msg-popover"></div>
   
   <div id="group-menu-dropdown" class="msg-popover" style="z-index: 1050;">
-    <button id="group-opt-add" data-i18n="add_member">Add Member</button>
+    <button id="group-opt-add" data-i18n="add_member_title">Add Member</button>
     <button id="group-opt-rename" data-i18n="rename_group">Rename Group</button>
     <button id="group-opt-avatar" data-i18n="change_avatar">Change Avatar</button>
   </div>
@@ -151,10 +151,12 @@
   </div>
 
   <div id="forward-modal">
-    <div class="modal-content">
-      <button class="modal-close" id="close-forward-modal-btn">×</button>
-      <h2 data-i18n="forward">Forward</h2>
-      <ul class="members-list" id="forward-chat-list"></ul>
+    <div class="modal-content forward-modal-content">
+      <div class="forward-header">
+        <span data-i18n="forward_to">Forward to...</span>
+        <button class="modal-close" id="close-forward-modal-btn" style="position: static; margin: 0;">×</button>
+      </div>
+      <ul class="chat-list" id="forward-chat-list"></ul>
     </div>
   </div>
 
@@ -172,9 +174,18 @@
       <div class="chat-avatar profile-avatar" id="profile-avatar"></div>
       <h2 id="profile-name"></h2>
       <button class="action-btn" id="message-profile-btn" style="color: #00FFFF; display: none;" data-i18n="send_message">Send Message</button>
-      <button class="action-btn" id="add-profile-contact-btn" style="color: #00FFFF;" data-i18n="add_to_contacts">Add to Contacts</button>
-      <button class="action-btn" id="rename-profile-btn" data-i18n="rename_contact">Rename Contact</button>
-      <button class="action-btn" id="reset-profile-btn" data-i18n="reset_name">Reset Name</button>
+      <button class="action-btn" id="add-profile-contact-btn" style="color: #00FFFF; display: none;" data-i18n="add_to_contacts">Add to Contacts</button>
+      <button class="action-btn" id="rename-profile-btn" style="display: none;" data-i18n="rename_contact">Rename Contact</button>
+      <button class="action-btn" id="remove-profile-contact-btn" style="display: none;" data-i18n="remove_from_contacts">Remove from Contacts</button>
+    </div>
+  </div>
+
+  <div id="add-contact-modal">
+    <div class="modal-content">
+      <button class="modal-close" id="close-add-contact-modal-btn">×</button>
+      <h2 data-i18n="add_to_contacts">Add to Contacts</h2>
+      <input type="text" id="add-contact-name-input" placeholder="Enter name..." data-i18n-placeholder="enter_name" maxlength="50">
+      <button class="action-btn" id="save-add-contact-btn" data-i18n="add">Add</button>
     </div>
   </div>
 
@@ -195,7 +206,7 @@
   <div id="add-member-modal">
     <div class="modal-content">
       <button class="modal-close" id="close-add-member-modal-btn">×</button>
-      <h2 data-i18n="add_member">Add Member</h2>
+      <h2 data-i18n="add_member_title">Add Member</h2>
       <input type="text" id="add-member-input" placeholder="Username" data-i18n-placeholder="username">
       <button class="action-btn" id="save-add-member-btn" data-i18n="add">Add</button>
     </div>

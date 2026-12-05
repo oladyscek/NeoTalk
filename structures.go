@@ -57,6 +57,7 @@ type Packet struct {
 	To      string `json:"to,omitempty"`   // recipient (client -> server for DM)
 	ChatID  int    `json:"chatId"`
 	IsGroup bool   `json:"isGroup"`
+	IsAdmin bool   `json:"IsAdmin"`
 
 	// --- Message Payload ---
 	MsgId         int    `json:"msgId"`
