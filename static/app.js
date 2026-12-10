@@ -125,6 +125,19 @@ function getDisplayName(originalName) {
   return customNamesMap[originalName] || originalName;
 }
 
+function getSortedChats() {
+  return sortChats(Object.values(chatsById));
+}
+
+function sortChats(list) {
+  return [...list].sort((a, b) => {
+    const ta = a.lastUsed ? parseDate(a.lastUsed).getTime() : 0;
+    const tb = b.lastUsed ? parseDate(b.lastUsed).getTime() : 0;
+    if (tb !== ta) return tb - ta;
+    return (b.id || 0) - (a.id || 0);
+  });
+}
+
 function resolveNameToOriginal(name) {
   if (!name) return name;
   const lower = name.toLowerCase();
@@ -163,7 +176,8 @@ function getDateStr(timeStr) {
 
 // ================== NAVIGATION ==================
 function navigate(view, data = {}) {
-  if (history.state && history.state.view === view && history.state.chatId === data.chatId) return;
+  if (history.state && history.state.view === view && history.state.chatId === data.chatId
+      && history.state.profileName === data.profileName) return;
   history.pushState({ view, ...data }, '');
   renderView(history.state);
 }
@@ -176,8 +190,14 @@ window.addEventListener('popstate', (e) => {
   }
 });
 
+function hideNavModals() {
+  contactsModal.style.display = 'none';
+  profileModal.style.display = 'none';
+}
+
 function renderView(state) {
   hideAllScreens();
+  hideNavModals();
   document.body.classList.remove('show-mobile-chat');
   closeMsgPopover();
   closeDotsMenu();
@@ -246,6 +266,24 @@ function renderView(state) {
     case 'coming-soon':
       chatsScreen.style.display = 'block';
       soonScreen.style.display = 'flex';
+      break;
+    case 'contacts':
+      chatsScreen.style.display = 'block';
+      settingsScreen.style.display = 'flex';
+      contactsModal.style.display = 'flex';
+      send({ type: 'getContacts' });
+      break;
+    case 'profile':
+      if (state.from === 'contacts') {
+        chatsScreen.style.display = 'block';
+        settingsScreen.style.display = 'flex';
+        contactsModal.style.display = 'flex';
+      } else {
+        chatsScreen.style.display = 'block';
+        document.querySelector('.chat').classList.remove('empty-chat');
+        document.body.classList.add('show-mobile-chat');
+      }
+      openProfile(state.profileName);
       break;
   }
 }
@@ -462,14 +500,12 @@ function connectWebSocket() {
             if (contactsModal.style.display === 'flex') send({ type: 'getContacts' });
           }
           renameModal.style.display = 'none';
-          profileModal.style.display = 'none';
           pendingRenameId = null; pendingRenameName = null;
         } else showError(t('err_rename'));
         break;
       case 'delCustomNameStatus':
         if (p.answer === 'ok') {
           renameModal.style.display = 'none';
-          profileModal.style.display = 'none';
           send({ type: 'getCustomNames' });
         } else showError(t('err_reset_name'));
         break;
@@ -489,7 +525,6 @@ function connectWebSocket() {
             send({ type: 'getChats' });
             send({ type: 'getCustomNames' });
           } else {
-            transitionToChats();
             send({ type: 'getChats' });
           }
         } else {
@@ -534,11 +569,14 @@ function connectWebSocket() {
             }
             forwardQueue = [];
             forwardTargetId = null;
+            clearSelection();
+            forwardModal.style.display = 'none';
           }
         } else {
           showError(t('error'));
           forwardQueue = [];
           forwardTargetId = null;
+          clearSelection();
         }
         break;
       case 'delMsg': {
@@ -825,7 +863,7 @@ function openForwardModal(msgIds) {
   forwardTargetId = null;
   forwardChatList.innerHTML = '';
 
-  const chatsArr = Object.values(chatsById);
+  const chatsArr = getSortedChats();
   if (chatsArr.length === 0) {
     const li = document.createElement('li');
     li.style.justifyContent = 'center';
@@ -919,12 +957,11 @@ mobileBackBtn.onclick = (e) => { e.stopPropagation(); closeActiveChat(); };
 
 // === SETTINGS & CONTACTS ===
 settingsContactsBtn.onclick = () => {
-  send({ type: 'getContacts' });
-  contactsModal.style.display = 'flex';
+  navigate('contacts');
 };
 
-closeContactsModalBtn.onclick = () => contactsModal.style.display = 'none';
-contactsModal.onclick = (e) => { if (e.target === contactsModal) contactsModal.style.display = 'none'; };
+closeContactsModalBtn.onclick = () => history.back();
+contactsModal.onclick = (e) => { if (e.target === contactsModal) history.back(); };
 
 addContactBtn.onclick = () => {
   const name = newContactInput.value.trim();
@@ -936,11 +973,15 @@ addContactBtn.onclick = () => {
 newContactInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') addContactBtn.click(); });
 
 messageProfileBtn.onclick = () => {
-  if (currentProfilePeerName) {
-    pendingChatRedirectId = -1;
-    send({ type: 'createChat', to: currentProfilePeerName, isGroup: false });
-    profileModal.style.display = 'none';
+  if (!currentProfilePeerName) return;
+  const peerName = currentProfilePeerName;
+  const chat = Object.values(chatsById).find(x => !x.isGroup && x.peerName === peerName);
+  if (chat) {
+    navigate('chat', { chatId: chat.id });
+    return;
   }
+  pendingChatRedirectId = -1;
+  send({ type: 'createChat', to: peerName, isGroup: false });
 };
 
 // ================== ADD CONTACT MODAL ==================
@@ -960,7 +1001,6 @@ addProfileContactBtn.onclick = () => {
     chatId: chat ? chat.id : null
   };
   addContactNameInput.value = getDisplayName(currentProfilePeerName);
-  profileModal.style.display = 'none';
   addContactModal.style.display = 'flex';
   addContactNameInput.focus();
   try { addContactNameInput.setSelectionRange(addContactNameInput.value.length, addContactNameInput.value.length); } catch {}
@@ -1002,6 +1042,7 @@ addContactNameInput.addEventListener('keydown', (e) => {
 
 // ================== PROFILE LOGIC ==================
 function openProfile(peerName) {
+  if (!peerName) return;
   currentProfilePeerName = peerName;
   document.getElementById('profile-name').textContent = getDisplayName(peerName);
   document.getElementById('profile-avatar').textContent = getDisplayName(peerName).charAt(0).toUpperCase();
@@ -1016,8 +1057,9 @@ function openProfile(peerName) {
 
   renameTargetId = hasChat ? chat.id : null;
 
-  messageProfileBtn.style.display = hasChat ? 'none' : 'block';
-  addBtn.style.display = isContact ? 'none' : 'block';
+  const isSelf = isMe(peerName);
+  messageProfileBtn.style.display = isSelf ? 'none' : 'block';
+  addBtn.style.display = (isContact || isSelf) ? 'none' : 'block';
 
   if (isContact) {
     renameBtn.style.display = hasChat ? 'block' : 'none';
@@ -1028,6 +1070,14 @@ function openProfile(peerName) {
   }
 
   profileModal.style.display = 'flex';
+}
+
+function openProfileFromContacts(peerName) {
+  navigate('profile', { profileName: peerName, from: 'contacts' });
+}
+
+function openProfileFromChat(peerName, chatId) {
+  navigate('profile', { profileName: peerName, from: 'chat', chatId });
 }
 
 chatHeaderInfo.onclick = () => {
@@ -1043,19 +1093,18 @@ chatHeaderInfo.onclick = () => {
     groupMembersRequestChatId = currentChatId;
     send({ type: 'isAdmin', chatId: currentChatId });
   } else {
-    openProfile(chat.peerName);
+    openProfileFromChat(chat.peerName, currentChatId);
   }
 };
 
-closeProfileModalBtn.onclick = () => profileModal.style.display = 'none';
-profileModal.onclick = (e) => { if (e.target === profileModal) profileModal.style.display = 'none'; };
+closeProfileModalBtn.onclick = () => history.back();
+profileModal.onclick = (e) => { if (e.target === profileModal) history.back(); };
 closeGroupMembersModalBtn.onclick = () => groupMembersModal.style.display = 'none';
 groupMembersModal.onclick = (e) => { if (e.target === groupMembersModal) groupMembersModal.style.display = 'none'; };
 
 document.getElementById('rename-profile-btn').onclick = () => {
   if (!renameTargetId) return;
   renameInput.value = document.getElementById('profile-name').textContent;
-  profileModal.style.display = 'none';
   renameModal.style.display = 'flex';
   renameInput.focus();
 };
@@ -1070,6 +1119,7 @@ document.getElementById('remove-profile-contact-btn').onclick = () => {
     send({ type: 'delCustomName', chatId: chat.id });
   }
   profileModal.style.display = 'none';
+  if (history.state && history.state.view === 'profile') history.back();
 };
 
 closeRenameModalBtn.onclick = () => renameModal.style.display = 'none';
@@ -1382,15 +1432,17 @@ function renderContacts(contacts) {
 
     li.appendChild(leftSide);
     li.appendChild(delBtn);
-    li.onclick = () => openProfile(c);
+    li.onclick = () => openProfileFromContacts(c);
     contactsList.appendChild(li);
   });
 }
 
 // ================== CHAT LIST ==================
-function moveChatToTop(chatId) {
-  const li = chatList.querySelector(`li[data-chat-id="${chatId}"]`);
-  if (li && chatList.firstChild !== li) chatList.prepend(li);
+function reorderChatList() {
+  sortChats(Object.values(chatsById)).forEach(chat => {
+    const li = chatList.querySelector(`li[data-chat-id="${chat.id}"]`);
+    if (li) chatList.appendChild(li);
+  });
 }
 
 function clearUnreadUI(chatId) {
@@ -1445,12 +1497,18 @@ function updateChatPreview(chatId, text, sender, isRead, timeStr, forwardedFrom)
     }
   }
 
-  chat.lastMsg = text; chat.lastMsgSender = sender; chat.lastMsgIsRead = isRead; chat.lastUsed = timeStr;
-  moveChatToTop(chatId);
+  chat.lastMsg = text; chat.lastMsgSender = sender; chat.lastMsgIsRead = isRead;
+  if (timeStr) {
+    const prevTime = chat.lastUsed ? parseDate(chat.lastUsed).getTime() : 0;
+    const newTime = parseDate(timeStr).getTime();
+    if (!isNaN(newTime) && newTime >= prevTime) chat.lastUsed = timeStr;
+  }
+  reorderChatList();
 }
 
 function renderChatList(chats) {
   chatList.innerHTML = '';
+  chats = sortChats(chats);
   Object.keys(chatsById).forEach(k => delete chatsById[k]);
 
   if (!chats.length) {
@@ -2040,12 +2098,12 @@ document.addEventListener('keydown', (e) => {
     if (msgPopover.classList.contains('open')) closeMsgPopover();
     else if (dotsMenu.classList.contains('open')) closeDotsMenu();
     else if (chatContextModal.style.display === 'flex') chatContextModal.style.display = 'none';
-    else if (profileModal.style.display === 'flex') profileModal.style.display = 'none';
     else if (addContactModal.style.display === 'flex') closeAddContactModal();
-    else if (groupMembersModal.style.display === 'flex') { groupMembersModal.style.display = 'none'; groupMenuDropdown.classList.remove('open'); }
-    else if (contactsModal.style.display === 'flex') contactsModal.style.display = 'none';
-    else if (addMemberModal.style.display === 'flex') addMemberModal.style.display = 'none';
     else if (renameModal.style.display === 'flex') renameModal.style.display = 'none';
+    else if (profileModal.style.display === 'flex') history.back();
+    else if (groupMembersModal.style.display === 'flex') { groupMembersModal.style.display = 'none'; groupMenuDropdown.classList.remove('open'); }
+    else if (contactsModal.style.display === 'flex') history.back();
+    else if (addMemberModal.style.display === 'flex') addMemberModal.style.display = 'none';
     else if (editModal.style.display === 'flex') { editModal.style.display = 'none'; clearPendingEdit(); }
     else if (forwardModal.style.display === 'flex') forwardModal.style.display = 'none';
     else if (errorModal.style.display === 'flex') errorModal.style.display = 'none';

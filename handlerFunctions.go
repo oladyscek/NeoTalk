@@ -236,7 +236,7 @@ func getHistoryWS(c *Client, req *Packet) {
 	hasMore := len(list) == 101
 
 	if hasMore {
-		list = list[:100]
+		list = list[1:]
 	}
 
 	data, err := json.Marshal(list)
