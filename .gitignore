@@ -22,3 +22,5 @@ saved/
 *.drawio
 
 *.env
+
+*.clineignore

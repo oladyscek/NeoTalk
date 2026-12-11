@@ -350,6 +350,7 @@ function connectWebSocket() {
           document.documentElement.classList.remove('auth-pending');
           send({ type: 'getChats' });
           send({ type: 'getCustomNames' });
+          send({ type: 'getContacts' });
           if (!wasLoggedIn) transitionToChats();
           else if (currentChatId) {
             oldestMessageId = null; hasMoreHistory = true; isLoadingHistory = false; lastAppendedDate = null;
@@ -371,6 +372,7 @@ function connectWebSocket() {
           document.documentElement.classList.remove('auth-pending');
           send({ type: 'getChats' });
           send({ type: 'getCustomNames' });
+          send({ type: 'getContacts' });
           transitionToChats();
           flushOutbox();
         } else showError(t('err_login') + p.answer);
@@ -382,6 +384,7 @@ function connectWebSocket() {
           document.documentElement.classList.remove('auth-pending');
           send({ type: 'getChats' });
           send({ type: 'getCustomNames' });
+          send({ type: 'getContacts' });
           transitionToChats();
           flushOutbox();
         } else showError(t('err_reg') + p.answer);
@@ -1080,6 +1083,16 @@ function openProfileFromChat(peerName, chatId) {
   navigate('profile', { profileName: peerName, from: 'chat', chatId });
 }
 
+function openProfileFromGroupMembers(peerName) {
+  groupMenuDropdown.classList.remove('open');
+  groupMembersModal.style.display = 'none';
+  navigate('profile', {
+    profileName: peerName,
+    from: 'group-members',
+    chatId: currentChatId
+  });
+}
+
 chatHeaderInfo.onclick = () => {
   if (!currentChatId) return;
   const chat = chatsById[currentChatId];
@@ -1357,6 +1370,7 @@ function renderGroupMembers(members) {
   members.forEach(m => {
     const li = document.createElement('li');
     li.className = 'member-item';
+    li.style.cursor = 'pointer';
 
     const leftSide = document.createElement('div');
     leftSide.style.display = 'flex';
@@ -1379,12 +1393,15 @@ function renderGroupMembers(members) {
       const delBtn = document.createElement('button');
       delBtn.className = 'remove-member-btn';
       delBtn.textContent = '×';
-      delBtn.onclick = () => {
+      delBtn.onclick = (e) => {
+        e.stopPropagation();
         if (!currentChatId) return;
         send({ type: 'delUser', chatId: currentChatId, name: m });
       };
       li.appendChild(delBtn);
     }
+
+    li.onclick = () => openProfileFromGroupMembers(m);
 
     list.appendChild(li);
   });
